@@ -1,0 +1,4522 @@
+<!-- Copyright (c) 2026 tth -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>系统规划与管理师 · 必背302条</title>
+<style>
+:root {
+  --bg: #f5f0e8;
+  --sidebar-bg: #ede8de;
+  --card-bg: #ffffff;
+  --text: #3d3427;
+  --text-light: #7a6f5c;
+  --accent: #6b5ca5;
+  --accent-light: #ede8ff;
+  --red: #d94f4f;
+  --red-bg: #fff0f0;
+  --purple: #8b5cf6;
+  --purple-bg: #f5f0ff;
+  --yellow: #d97706;
+  --yellow-bg: #fffbeb;
+  --border: #ddd5c8;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --radius: 12px;
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Header */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  z-index: 10;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mode-tabs {
+  display: flex;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.mode-tab {
+  padding: 6px 16px;
+  border: none;
+  background: transparent;
+  color: var(--text-light);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font);
+}
+
+.mode-tab.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(107,92,165,0.3);
+}
+
+.header-center {
+  flex: 1;
+}
+
+.chapter-select {
+  width: 100%;
+  max-width: 220px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  font-family: var(--font);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a6f5c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px;
+}
+
+.chapter-select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-info {
+  font-size: 13px;
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+.progress-bar-wrap {
+  width: 80px;
+  height: 6px;
+  background: var(--bg);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-light);
+  font-size: 18px;
+  transition: all 0.2s;
+  font-family: var(--font);
+}
+
+.btn-icon:hover {
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.btn-icon.active {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Main area */
+.main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.sidebar-section {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-title {
+  font-size: 12px;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.chapter-list {
+  list-style: none;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.chapter-list li {
+  padding: 7px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  transition: all 0.15s;
+  color: var(--text);
+}
+
+.chapter-list li:hover {
+  background: rgba(107,92,165,0.1);
+}
+
+.chapter-list li.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.chapter-list li .count {
+  font-size: 11px;
+  opacity: 0.7;
+  background: rgba(0,0,0,0.1);
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
+.chapter-list li.active .count {
+  background: rgba(255,255,255,0.2);
+}
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.stat-item {
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+.stat-num {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+/* Settings */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+.setting-label {
+  color: var(--text);
+}
+
+.toggle {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  background: var(--border);
+  border-radius: 11px;
+  cursor: pointer;
+  transition: background 0.2s;
+  border: none;
+}
+
+.toggle.on {
+  background: var(--accent);
+}
+
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.toggle.on::after {
+  transform: translateX(18px);
+}
+
+.radio-group {
+  display: flex;
+  gap: 4px;
+}
+
+.radio-opt {
+  flex: 1;
+  padding: 6px 4px;
+  text-align: center;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  background: var(--card-bg);
+  color: var(--text-light);
+  transition: all 0.15s;
+}
+
+.radio-opt.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.range-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.range-wrap input[type=range] {
+  flex: 1;
+  height: 4px;
+  -webkit-appearance: none;
+  background: var(--border);
+  border-radius: 2px;
+  outline: none;
+}
+
+.range-wrap input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.range-val {
+  font-size: 12px;
+  color: var(--text-light);
+  min-width: 30px;
+  text-align: right;
+}
+
+/* Question area */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.question-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 720px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.question-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.imp-tag {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.imp-red {
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid var(--red);
+}
+
+.imp-purple {
+  background: var(--purple-bg);
+  color: var(--purple);
+  border: 1px solid var(--purple);
+}
+
+.imp-yellow {
+  background: var(--yellow-bg);
+  color: var(--yellow);
+  border: 1px solid var(--yellow);
+}
+
+.q-id {
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.chapter-tag {
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.question-text {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.answer-section {
+  margin-top: 12px;
+}
+
+.answer-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--accent-light);
+  border: 1px solid rgba(107,92,165,0.2);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--accent);
+  font-family: var(--font);
+  width: 100%;
+  text-align: left;
+  transition: all 0.2s;
+}
+
+.answer-toggle:hover {
+  background: #e3ddf7;
+}
+
+.answer-toggle .arrow {
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+
+.answer-toggle.open .arrow {
+  transform: rotate(180deg);
+}
+
+.answer-content {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.3s ease;
+}
+
+.answer-content.open {
+  max-height: 2000px;
+}
+
+.memory-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border-radius: 8px;
+  border-left: 4px solid var(--yellow);
+  font-size: 14px;
+  color: #92400e;
+  line-height: 1.6;
+}
+
+.memory-box strong {
+  font-weight: 600;
+}
+
+.answer-box {
+  margin-top: 14px;
+  padding: 14px;
+  background: #f8f8f8;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  color: var(--text);
+}
+
+/* Rating buttons */
+.rating-area {
+  width: 100%;
+  max-width: 720px;
+}
+
+.rating-btns {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rating-btn {
+  padding: 10px 6px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font);
+  transition: all 0.2s;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.rating-btn .label {
+  font-size: 11px;
+  opacity: 0.7;
+  font-weight: 400;
+  display: block;
+  margin-top: 2px;
+}
+
+.rating-btn[data-score="0"] { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+.rating-btn[data-score="1"] { background: #ffedd5; color: #c2410c; border-color: #fb923c; }
+.rating-btn[data-score="2"] { background: #fef9c3; color: #a16207; border-color: #facc15; }
+.rating-btn[data-score="3"] { background: #dcfce7; color: #15803d; border-color: #4ade80; }
+.rating-btn[data-score="4"] { background: #dbeafe; color: #1d4ed8; border-color: #60a5fa; }
+.rating-btn[data-score="5"] { background: #ede9fe; color: #6d28d9; border-color: #a78bfa; }
+
+.rating-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+.rating-btn:active { transform: translateY(0); }
+
+.nav-btns {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.nav-btn {
+  padding: 9px 20px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: var(--font);
+  color: var(--text);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.nav-btn.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.nav-btn.primary:hover {
+  background: #5a4d94;
+}
+
+/* Progress footer */
+.progress-footer {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.progress-footer .progress-bar-wrap {
+  flex: 1;
+  height: 8px;
+}
+
+.footer-stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-light);
+}
+
+.empty-state .icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.empty-state p {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+/* Settings panel */
+.settings-panel {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 300px;
+  height: 100%;
+  background: var(--card-bg);
+  box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+  z-index: 100;
+  transition: right 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-panel.open {
+  right: 0;
+}
+
+.settings-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.settings-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.settings-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.settings-group {
+  margin-bottom: 20px;
+}
+
+.settings-group-title {
+  font-size: 12px;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  z-index: 99;
+  display: none;
+}
+
+.overlay.show {
+  display: block;
+}
+
+/* Welcome screen */
+.welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 20px;
+}
+
+.welcome h1 {
+  font-size: 22px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  color: var(--text-light);
+  font-size: 14px;
+  margin-bottom: 24px;
+  max-width: 400px;
+}
+
+/* Stats summary bar */
+.stats-bar {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 8px 16px;
+  background: var(--card-bg);
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-light);
+  flex-shrink: 0;
+}
+
+.stats-bar .item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stats-bar .num {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Keyboard hint */
+.key-hint {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-light);
+  padding: 4px;
+  opacity: 0.7;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+
+  .header {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .chapter-select {
+    max-width: 140px;
+    font-size: 13px;
+  }
+
+  .progress-info {
+    font-size: 12px;
+  }
+
+  .progress-bar-wrap {
+    width: 50px;
+  }
+
+  .content {
+    padding: 12px;
+  }
+
+  .question-card {
+    padding: 16px;
+  }
+
+  .question-text {
+    font-size: 15px;
+  }
+
+  .rating-btns {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .rating-btn {
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+
+  .mode-tabs {
+    display: none;
+  }
+
+  /* Mobile bottom bar */
+  .mobile-mode-bar {
+    display: flex;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0;
+  }
+
+  .mobile-mode-btn {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    font-family: var(--font);
+    color: var(--text-light);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+
+  .mobile-mode-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .rating-area {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--card-bg);
+    padding: 10px 12px 14px;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.1);
+    z-index: 20;
+    max-width: 100%;
+  }
+
+  .content {
+    padding-bottom: 160px;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-mode-bar {
+    display: none;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #bbb; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.question-card {
+  animation: fadeIn 0.25s ease;
+}
+
+/* Review status indicator */
+.review-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: 8px;
+}
+
+.review-status.new { background: #e0f2fe; color: #0369a1; }
+.review-status.learning { background: #fef9c3; color: #a16207; }
+.review-status.review { background: #dbeafe; color: #1d4ed8; }
+.review-status.mastered { background: #dcfce7; color: #15803d; }
+
+/* Answer mode style */
+.answer-mode .question-card {
+  padding-bottom: 32px;
+}
+
+.answer-mode .answer-section {
+  display: block;
+}
+
+.answer-mode .answer-content {
+  max-height: none;
+}
+
+.answer-mode .answer-box {
+  display: block;
+}
+
+/* Confetti flash on rating */
+@keyframes flash {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.rating-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  animation: flash 0.3s ease forwards;
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="quiz" onclick="setMode('quiz')">背题</button>
+        <button class="mode-tab" data-mode="study" onclick="setMode('study')">答题</button>
+      </div>
+    </div>
+    <div class="header-center">
+      <select class="chapter-select" id="chapterSelect"></select>
+    </div>
+    <div class="header-right">
+      <div class="progress-info" id="progressInfo">0/0</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+      </div>
+      <button class="btn-icon" id="settingsBtn" onclick="toggleSettings()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile mode bar -->
+  <div class="mobile-mode-bar">
+    <button class="mobile-mode-btn active" data-mode="study" onclick="setMode('study')">答题模式</button>
+    <button class="mobile-mode-btn" data-mode="quiz" onclick="setMode('quiz')">背题模式</button>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">章节</div>
+        <ul class="chapter-list" id="chapterList"></ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">学习统计</div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-num" id="statNew">0</div>
+            <div class="stat-label">新题</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="statLearning">0</div>
+            <div class="stat-label">学习中</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="statReview">0</div>
+            <div class="stat-label">待复习</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="statMastered">0</div>
+            <div class="stat-label">已掌握</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">刷题设置</div>
+        <div class="setting-row">
+          <span class="setting-label">顺序</span>
+          <div class="radio-group">
+            <button class="radio-opt active" data-order="sequence" onclick="setOrder('sequence')">顺序</button>
+            <button class="radio-opt" data-order="random" onclick="setOrder('random')">随机</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">口诀提示</span>
+          <button class="toggle on" id="toggleMemory" onclick="toggleMemory()"></button>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">每日新题上限</span>
+        </div>
+        <div class="range-wrap" style="margin-top:4px">
+          <input type="range" min="5" max="30" value="10" id="newLimit" oninput="setNewLimit(this.value)">
+          <span class="range-val" id="newLimitVal">10</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <main class="content" id="content">
+      <div class="welcome">
+        <h1>系统规划与管理师 · 必背282条</h1>
+        <p>从左侧选择章节，或使用上方下拉菜单切换，开始你的学习之旅。</p>
+        <p style="font-size:12px;opacity:0.6;">答题进度自动保存，关闭浏览器不丢失。</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Stats bar -->
+  <div class="stats-bar" id="statsBar" style="display:none">
+    <div class="item"><span class="num" id="todayReviewed">0</span> 已复习</div>
+    <div class="item"><span class="num" id="todayNew">0</span> 新学</div>
+    <div class="item"><span class="num" id="todayDue">0</span> 待复习</div>
+    <div class="item">今日正确率 <span class="num" id="todayAccuracy">--</span>%</div>
+  </div>
+</div>
+
+<!-- Settings panel -->
+<div class="overlay" id="overlay" onclick="toggleSettings()"></div>
+<div class="settings-panel" id="settingsPanel">
+  <div class="settings-header">
+    <span class="settings-title">设置</span>
+    <button class="btn-icon" onclick="toggleSettings()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="settings-body">
+    <div class="settings-group">
+      <div class="settings-group-title">学习</div>
+      <div class="setting-row">
+        <span class="setting-label">口诀提示</span>
+        <button class="toggle on" id="toggleMemory2" onclick="toggleMemory()"></button>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">顺序模式</span>
+        <div class="radio-group">
+          <button class="radio-opt active" data-order="sequence" onclick="setOrder('sequence')">顺序</button>
+          <button class="radio-opt" data-order="random" onclick="setOrder('random')">随机</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">每日新题上限</span>
+      </div>
+      <div class="range-wrap">
+        <input type="range" min="5" max="30" value="10" id="newLimit2" oninput="setNewLimit(this.value)">
+        <span class="range-val" id="newLimitVal2">10</span>
+      </div>
+    </div>
+    <div class="settings-group">
+      <div class="settings-group-title">数据</div>
+      <div class="setting-row">
+        <span class="setting-label">学习记录</span>
+        <button class="btn-icon" style="width:auto;padding:4px 12px;font-size:12px;border-radius:6px;" onclick="resetRecords()">重置</button>
+      </div>
+    </div>
+    <div class="settings-group">
+      <div class="settings-group-title">快捷键</div>
+      <div style="font-size:13px;color:var(--text-light);line-height:2">
+        <div><kbd style="background:#eee;padding:1px 6px;border-radius:3px;border:1px solid #ccc">空格</kbd> 显示/隐藏答案</div>
+        <div><kbd style="background:#eee;padding:1px 6px;border-radius:3px;border:1px solid #ccc">1-6</kbd> 评分（忘记→牢记）</div>
+        <div><kbd style="background:#eee;padding:1px 6px;border-radius:3px;border:1px solid #ccc">← →</kbd> 上一题 / 下一题</div>
+        <div><kbd style="background:#eee;padding:1px 6px;border-radius:3px;border:1px solid #ccc">Enter</kbd> 下一题</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== DATA ====================
+const QUESTIONS = [
+  {
+    "id": 1,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 1,
+    "importance": "尽量背",
+    "question": "信息系统规划的价值与意义",
+    "answer": "(1)确立组织关键数字能力目标\n(2)明确组织数字能力建设路径\n(3)确保数字能力建设认识上的一致性\n(4)具象数字能力建设的关键任务\n(5)明确数字能力标准与控制措施\n(6)统筹部署与管理相关建设资源",
+    "memory": "确立目标->明确路径->认知一致>具象任务->明确标准->统筹资源"
+  },
+  {
+    "id": 2,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 2,
+    "importance": "尽量背",
+    "question": "信息系统规划的原则",
+    "answer": "(1战略性\n(2)整体性\n(3先进性\n(指导性",
+    "memory": "站体先指柔从"
+  },
+  {
+    "id": 3,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 3,
+    "importance": "必须背",
+    "question": "信息系统规划的主要内容",
+    "answer": "(1)信息系统发展战咯\n(2)主要系统及框架\n(3)组织体系优化\n(4)技术体系定义\n(5)任务体系部署\n(6)资源体系调度\n(7)保障体系设定",
+    "memory": "战甲主机认智障"
+  },
+  {
+    "id": 4,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 4,
+    "importance": "尽量背",
+    "question": "选择信息系统发展路径的基本原则",
+    "answer": "(1)业务一致\n(2)能力主线\n(3)基础优先\n(4)稳态先行",
+    "memory": "立业极稳"
+  },
+  {
+    "id": 5,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 5,
+    "importance": "尽量背",
+    "question": "信息系统规划的框架",
+    "answer": "(1)以应用功能为主线的框架\n(2)以平台能力为主线的框架\n(3)以互联网为主线的框架",
+    "memory": "公平网"
+  },
+  {
+    "id": 6,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 6,
+    "importance": "尽量背",
+    "question": "分系统划分的原则",
+    "answer": "(1)技术一致性\n(2)工程一致性\n(3)职能一致性\n(4)数据一致性",
+    "memory": "技工直属"
+  },
+  {
+    "id": 7,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 7,
+    "importance": "尽量背",
+    "question": "大型单位的信息组织体系",
+    "answer": "(1)集中式\n(2)分权式\n(3)平街矩阵式",
+    "memory": "中分平"
+  },
+  {
+    "id": 8,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 8,
+    "importance": "尽量背",
+    "question": "选择和确立技术体系的基本原则",
+    "answer": "(1)可用性原则\n(2)安金性原则\n(3)可靠性原则\n(4)灵活性原则\n(5)可扩展性原则\n(6可驾取性原则",
+    "memory": "全靠用活扩驾"
+  },
+  {
+    "id": 9,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 9,
+    "importance": "重点背",
+    "question": "任务体系部署的主要过程",
+    "answer": "(1)任务拆解\n(2)明确目标\n(3医配组织\n(4)制定策略\n(5)定义计划\n(6监控实施",
+    "memory": "任明配车及时"
+  },
+  {
+    "id": 10,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 10,
+    "importance": "重点背",
+    "question": "资源体系调度的内容",
+    "answer": "(1)资源识别与评估\n(2)资源关系与控制\n(3)资源分配与调度\n(4)资源风险与优化",
+    "memory": "别管钓友"
+  },
+  {
+    "id": 11,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 11,
+    "importance": "重点背",
+    "question": "保障体系设定的内容",
+    "answer": "(1)组织保障\n(2)人员保障\n(3)技术保障\n(4)资源保障\n(5)数据保障\n(6)安全保障",
+    "memory": "全职技术人员"
+  },
+  {
+    "id": 12,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 12,
+    "importance": "必须背",
+    "question": "信息系统规划的工作要点",
+    "answer": "(1)内外部需求挖掘\n(2)场景化模型分析\n(3)深度诊断与评估\n(4)整体与专项规划\n(5)持续改进",
+    "memory": "内场深整改"
+  },
+  {
+    "id": 13,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 13,
+    "importance": "重点背",
+    "question": "内部需求挖掘的主要工作任务",
+    "answer": "(1)理解组织战略\n(2)热悉业务流程\n(3)收集用户需求\n(4)评估现有系统\n(5)感知数字环境",
+    "memory": "主页用仙子"
+  },
+  {
+    "id": 14,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 14,
+    "importance": "尽量背",
+    "question": "内部需求挖掘的注意事项",
+    "answer": "(1)以原始信息获取为主\n(2)避免直接给出解决方案\n(3)及时开展引导性培训\n(4)谨慎信息交又传递\n(5)关注隐性需求的推演",
+    "memory": "冤案传导演"
+  },
+  {
+    "id": 15,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 15,
+    "importance": "重点背",
+    "question": "外部需求挖掘的主要工作任务",
+    "answer": "(1)国家战咯导入\n(2)行业趋势分析\n(3)技术趋势研究\n(4)竟争环境分析\n(5)客户期望调研\n(6标准与规范引用",
+    "memory": "科技归还国行"
+  },
+  {
+    "id": 16,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 16,
+    "importance": "尽量背",
+    "question": "外部需求挖掘的注意事项",
+    "answer": "(1)国家战略与政策引用\n(2)定性内容转定量对比\n(3)避免信息安全事件",
+    "memory": "科技归还国行"
+  },
+  {
+    "id": 17,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 17,
+    "importance": "重点背",
+    "question": "场景模型的主要组成部分",
+    "answer": "(1)场录定义\n(2)角色分析\n(3业务分析\n(4)数据分析\n(5)技术分析\n(6组织分析\n(Z风险分析\n(8)政策与法律分析",
+    "memory": "景色榔树,几组风筝"
+  },
+  {
+    "id": 18,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 18,
+    "importance": "尽量背",
+    "question": "场景化模型分析的关键价值",
+    "answer": "(1)提高规划决策的科学性和实践性\n(2)确保规划与组织发展的街接\n(3)降低规划风险和成本\n(4)促进信息系统规划的共识和沟通",
+    "memory": "勾践发疯"
+  },
+  {
+    "id": 19,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 19,
+    "importance": "尽量背",
+    "question": "场景化模型分析的优缺点",
+    "answer": "优点:\n(1)贴近实际需求\n(2)提供指导和参考\n(3)提高系统适应性\n缺点:\n(1)数据采集和分析困难\n(2)可行性限制",
+    "memory": "应需知 | 难限"
+  },
+  {
+    "id": 20,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 20,
+    "importance": "尽量背",
+    "question": "深度诊断与评估的内容",
+    "answer": "(1)成热度与需求控制\n(2)诊断与评估模型确立\n(3)诊断与评估实施",
+    "memory": "求模式 | 认证专一"
+  },
+  {
+    "id": 21,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 21,
+    "importance": "尽量背",
+    "question": "需求整合的维度",
+    "answer": "(1)业务领域维需求整合\n(2)能力建设维需求整合\n(3)技术发展维需求整合",
+    "memory": "叔也能"
+  },
+  {
+    "id": 22,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 22,
+    "importance": "尽量背",
+    "question": "整体规划重点关注的内容",
+    "answer": ")\n(1)确保信息系统与组织战略目标的一致性\n(2)提高信息系统的协同性和一体化程度\n(3)优化资源配置和投资回报",
+    "memory": "足协赔"
+  },
+  {
+    "id": 23,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 23,
+    "importance": "尽量背",
+    "question": "专项规划的内容",
+    "answer": "(1)应用系统规划\n(2)网络环境规划\n(3)云服务规划\n(4)数据中心规划\n(5)信息安全规划\n(6云原生系统规划",
+    "memory": "鹰网云,新安生"
+  },
+  {
+    "id": 24,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 24,
+    "importance": "尽量背",
+    "question": "专项规划重点关注的内容",
+    "answer": "(1)需要清晰明确信息系统的管理和使用主体\n(2)强调单项领域的规划系统性\n(3)技术路线和技术属性需要进一步明确和强化\n(4)需要配套更加细致的实施路径或计划",
+    "memory": "单管技师"
+  },
+  {
+    "id": 25,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 25,
+    "importance": "尽量背",
+    "question": "信息系统规划持续改进需要关注的内 容",
+    "answer": "(1)持续跟踪组织的战略\n(2)感知技术的发展创新\n(3)关注数据管理和信息安金\n(4)注重用户体脸和用户参与\n(5)建立一个监测和评估机制",
+    "memory": "组织管体检"
+  },
+  {
+    "id": 26,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 26,
+    "importance": "重点背",
+    "question": "信息系统规划的常用方法",
+    "answer": "(1)战略目标集转移法\n(2)企业信息系统规划法\n(3)关键成功因素法\n(4)价值链分析法\n(5)Zachman框架",
+    "memory": "转化关系Zachman"
+  },
+  {
+    "id": 27,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 27,
+    "importance": "尽量背",
+    "question": "战略目标集转移法中信息系统战略规 划过程的步骤",
+    "answer": "(1)识别和解释组织战略集\n(2)进一步解释和验证组织战略集",
+    "memory": "一识别,二验证 | 木工书信"
+  },
+  {
+    "id": 28,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 28,
+    "importance": "尽量背",
+    "question": "关键成功因素的主要特征",
+    "answer": "(1)内部型CSF\n(2)外部型CSF\n(3)监控型CSF\n(4)建立型CSF",
+    "memory": "内外空间"
+  },
+  {
+    "id": 29,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 29,
+    "importance": "尽量背",
+    "question": "关键成功因素CSF的实施步骤",
+    "answer": "(1)确定组织的战略目标\n(2)识别组织的所有成功因素\n(3)确定组织的关键成功因素\n(4)识别各关键成功因素的绩效指标和标准以及\n测量绩效的数据",
+    "memory": "战功建树"
+  },
+  {
+    "id": 30,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 30,
+    "importance": "尽量背",
+    "question": "价值链分析法应用的基本步骤",
+    "answer": "(1)识别组织价值链\n(2)确定关键价值增加环节\n(3)确定关键价值减少环节\n(4)明确信息技术对关键价值环节的支持",
+    "memory": "识别,增加,减少,技术"
+  },
+  {
+    "id": 31,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 31,
+    "importance": "尽量背",
+    "question": "Zachman框架的横向维度",
+    "answer": "(1)what(什么)\n(2)How(如何做)\n(3)Where(什么地点)\n(4)who(谁)\n(5)When(什么时间)\n(6)why(为什么)\n【无需口诀,直接背】",
+    "memory": ""
+  },
+  {
+    "id": 32,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 32,
+    "importance": "尽量背",
+    "question": "Zachman框架的纵向维度",
+    "answer": "(1)范围模型\n(2)金业模型\n(3)系统模型\n(4技术模型\n(5)详如模型\n(6功能模型",
+    "memory": "范启袭击相公"
+  },
+  {
+    "id": 33,
+    "chapter": "第4章 信息系统规划",
+    "chapterIndex": 1,
+    "seq": 33,
+    "importance": "尽量背",
+    "question": "Zachman框架的实施步骤",
+    "answer": "(1)确定组织的愿景和原则\n(2)现状描述分析\n(3)目标架构定义\n(4)差距与改进点分析\n(5)制订实施计划\n(6持续改进优化",
+    "memory": "仅限购茶花油"
+  },
+  {
+    "id": 34,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 1,
+    "importance": "必须背",
+    "question": "应用系统规划的主要内容",
+    "answer": "(1)生命周期选择\n(2)体系结构定义\n(3)接口定义\n(4)数据定义\n(5)构件定义",
+    "memory": "身体结束键"
+  },
+  {
+    "id": 35,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 2,
+    "importance": "尽量背",
+    "question": "瀑布模型的特点",
+    "answer": "(1)阶段间具有顺序性和依赖性\n(2)推迟实现的观点\n(3)质量保证的观点\n【速记:顺序性,依赖性,推迟实现,质量保\n证",
+    "memory": ""
+  },
+  {
+    "id": 36,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 3,
+    "importance": "尽量背",
+    "question": "选代模型的优点",
+    "answer": "(1)逐步增加应用系统的功能可以使用户有较充\n裕的时间学习和适应新产品,从而减少全新的\n应用系统可能给用户带来的冲击\n(2)建设失败的风险较低,虽然在某些增量构件\n中可能遇到一些问题,但其他增量构件将能够\n成功地交付给客户\n(3)优先级最高的服务首先交付,然后再将其他\n增量构件逐次集成进来",
+    "memory": "减少冲击->降低风险->优先交付"
+  },
+  {
+    "id": 37,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 4,
+    "importance": "尽量背",
+    "question": "生命周期模型的通用活动",
+    "answer": "(1)和用户达成一致的需求\n(2)基于需求的规划设计\n(3)基于规划设计的构造\n(4)基于所有优先级步骤的测试流程的构建\n(5)每一阶段的出口和入口标准",
+    "memory": "需求->设计->构造->流程->标准"
+  },
+  {
+    "id": 38,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 5,
+    "importance": "尽量背",
+    "question": "敏捷宣言的4种核心价值",
+    "answer": "(1)个体和互动高于流程和工具\n(2)工作的软件高于详尽的文档\n(3)客户合作高于合同读判\n(4)响应变化高于遵循计划",
+    "memory": "动工合变"
+  },
+  {
+    "id": 39,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 6,
+    "importance": "尽量背",
+    "question": "变换型数据流的规划设计步骤",
+    "answer": "(1)区分变换型数据流中的输入数据、变换中心\n和输出数据,并在数据流图上用虚线标明分界\n线\n(2)分析得到系统的初始结构图\n(3)对系统结构图进行优化",
+    "memory": "区分,初始,优化"
+  },
+  {
+    "id": 40,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 7,
+    "importance": "尽量背",
+    "question": "事务型数据流的规划设计步骤",
+    "answer": "(1)确定以事务为中心的结构,找出事务中心、\n接收数据、处理路径三个部分\n(2)将数据流图转换为初始的系统结构图\n(3)分解和细化接收分支和处理分支",
+    "memory": "找出,初始,分解和细化"
+  },
+  {
+    "id": 41,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 8,
+    "importance": "尽量背",
+    "question": "而向数据结构的定义方法及特点",
+    "answer": "(1)]ackson方法:仅考虑输入数据结构\n(2)Wamier方法:不仅考虑输入数据结构,还考\n虑输出数据结构\n【无需口诀,直接背】\n【间9】接口定义的内容?(尽量背)\n(1)通信方法\n(2协议\n(3)接口调用方法\n(4)功能内容\n(5)输入/输出参数\n(6)错误/例外机制",
+    "memory": "通协调,功参错 | 户外内"
+  },
+  {
+    "id": 42,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 9,
+    "importance": "尽量背",
+    "question": "指导用户界而定义活动的基本原则",
+    "answer": "(1)置用户于控制之下\n(2)减少用户的记忆负担\n(3)保持界面一致",
+    "memory": "街机控"
+  },
+  {
+    "id": 43,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 10,
+    "importance": "尽量背",
+    "question": "明确系统界面的核心活动",
+    "answer": "(1)创建系统功能的外部模型\n(2)确定为完成此系统功能,人和计算机应分别\n定成的任务\n(3)考虑界面定义中的典型问题\n(4)借助CASE工具构造界面原型\n(5)评估界面质量",
+    "memory": "模任问原质"
+  },
+  {
+    "id": 44,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 11,
+    "importance": "尽量背",
+    "question": "界面定义中应该考虑的问题",
+    "answer": "(1)系统响应时间\n(2)用户求助机制\n(3出锆信息\n(4)命令方式",
+    "memory": "时助锆令"
+  },
+  {
+    "id": 45,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 12,
+    "importance": "尽量背",
+    "question": "数据库的定义过程",
+    "answer": "(1)需求分析\n(2)定义概念模型\n(3)定义逻解模型\n(4)定义物理数据库\n(5险证",
+    "memory": "需概逻物验"
+  },
+  {
+    "id": 46,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 13,
+    "importance": "尽量背",
+    "question": "构件定义的典型任务",
+    "answer": "(1)标识出所有与问题域对应的类\n(2)确定所有与基础设施域对应的类\n(3)细化所有不需要作为可复用构件的类\n(4)说明持久数据源并确定管理数据源所需要的\n类\n(5)开发并且细化类或构件的行为表示\n(6)细化部署图以提供额外的实现细节\n(7)考虑每个构件级定义表示,并且时刻考虑其\n他可选方案",
+    "memory": "问题类,基础类,复用类,数据类,开发构件,细化部署图,可选方案"
+  },
+  {
+    "id": 47,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 14,
+    "importance": "必须背",
+    "question": "应用系统规划的主要过程",
+    "answer": "(1)初步调研\n(2)可行性研究\n(3)详细调研\n(4)系统分析\n(5)系统设计",
+    "memory": "出行细粉机"
+  },
+  {
+    "id": 48,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 15,
+    "importance": "重点背",
+    "question": "初步调研的具体内容",
+    "answer": "(1)组织概况\n(2)组织环境\n(3)现行系统概况\n(4)各方面对新系统的态度\n(5)系统研制工作的资源情况",
+    "memory": "该换戏台子"
+  },
+  {
+    "id": 49,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 16,
+    "importance": "尽量背",
+    "question": "可行性研究的方面",
+    "answer": "(1)经济可行性分析\n(2)技术可行性分析\n(3)社会可行性分析\n(4)管理可行性分析",
+    "memory": "经管会计"
+  },
+  {
+    "id": 50,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 17,
+    "importance": "重点背",
+    "question": "应用系统可行性研究的步骤",
+    "answer": "(1)复查系统目标和规模\n(2)研究目前正在使用的系统\n(3)导出新系统的高层逻辑模型\n(4)重新定义间题\n(5)导出和评价供选择的方案\n(6)推荐一个方案并说明理由\n(7)草拟开发计划\n(8)书写文档并提交审查",
+    "memory": "复习新题,房间开写"
+  },
+  {
+    "id": 51,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 18,
+    "importance": "重点背",
+    "question": "可行性研究报告的主要内容",
+    "answer": "(1)建设任务的提出\n(2)系统的目标\n(3)初步调研概况\n(4)初步实施方案与比较\n(5)可行性研究\n(6)结论",
+    "memory": "任务,目标,概况,方案,研究,结论"
+  },
+  {
+    "id": 52,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 19,
+    "importance": "尽量背",
+    "question": "详细调研的原则",
+    "answer": "(1)自顶向下全面展开\n(2)用户参与\n(3)分析系统有无改进的可能性\n(4)工程化的工作方式\n(5)全面与重点相结合\n(6)主动沟通和友善的工作方式",
+    "memory": "自顶向下,用户,改进,工程化,结第z页解牛老师公众号,《解牛数考),沟宝,(roniulaoshi,taobao.coo),专业高顶一中项一系规培训轴导合,工作方式"
+  },
+  {
+    "id": 53,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 20,
+    "importance": "重点背",
+    "question": "详细调研的内容",
+    "answer": "【2025\n年案例真题门\n(1)收集信息\n(2)系统需求建模\n(3)需求的优先级划分\n(4)构建系统原型,检验可行性并发现问题\n(5)产生和评估侯选方案\n(6)和管理部门一起复查各种建议\n【速记:信息,建模,优先级,原型,方案,\n复查",
+    "memory": ""
+  },
+  {
+    "id": 54,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 21,
+    "importance": "尽量背",
+    "question": "详细调研的方法",
+    "answer": "(1)收集资料\n(2)发调研表征求意见\n(3)开调研会\n(4)访问\n(5)深入实际的调研方式",
+    "memory": "资意会访调"
+  },
+  {
+    "id": 55,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 22,
+    "importance": "尽量背",
+    "question": "系统分析的过程",
+    "answer": "(1)间题分析阶段\n(2)需求分析阶段\n(3)需求定义阶段",
+    "memory": "问题,需求,定义"
+  },
+  {
+    "id": 56,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 23,
+    "importance": "尽量背",
+    "question": "评价与衡量系统设计目标实现程度的 主要指标",
+    "answer": "(1)系统的可靠性\n(2)系统的可变更性\n(3)系统的效率\n(4)系统的通用性\n(5)系统的工作质量",
+    "memory": "通宵考编制"
+  },
+  {
+    "id": 57,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 24,
+    "importance": "尽量背",
+    "question": "系统设计时要遵循的原则",
+    "answer": "(1)系统性原则\n(2)灵活性原则\n(3)可靠性原则\n(4)经济性原则\n(5)管理可接受原则",
+    "memory": "系灵靠经管"
+  },
+  {
+    "id": 58,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 25,
+    "importance": "重点背",
+    "question": "系统设计的主要内容",
+    "answer": "(1)系统总体结构设计\n(2)处理流程设计\n(3)代码设计\n(4)人机界面设计\n(5)输出设计\n(6输入设计\n(7)数据库设计\n(8)安全保密设计\n(9)系统物理配置方案设计\n(1O)编写系统设计说明书",
+    "memory": "总理代借出,入库保质书"
+  },
+  {
+    "id": 59,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 26,
+    "importance": "尽量背",
+    "question": "应用系统组合法(APA)的过程步骤",
+    "answer": "(1)应用系统清单\n(2)评估应用系统\n(3)分析应用系统组合\n(4)制定优化策略\n(5)实施优化计划\n(6监测和评估",
+    "memory": "清贫份子实测"
+  },
+  {
+    "id": 60,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 27,
+    "importance": "尽量背",
+    "question": "TOGAF9版本的组件",
+    "answer": "(1)架构开发方法ADM\n(2)ADM指南和技术\n(3)内容框架\n(4)企业连续体和工具\n(5)TOGAF参考模型\n(6架构能力框架\n【速记:方法,指南,框架,工具,模型,能\n力",
+    "memory": ""
+  },
+  {
+    "id": 61,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 28,
+    "importance": "重点背",
+    "question": "ADM全生命周期模型的阶段",
+    "answer": "(1)预各阶段\n(2需求管理\n(3)架构愿景\n(4)业务架构\n(5)信息系统架构(应用和数据)\n(6技术架构\n(7)机会和解决方案\n(8迁移规划\n(实施治理\n(1O)架构变更治理",
+    "memory": "欲求警务系,季节千时变"
+  },
+  {
+    "id": 62,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 29,
+    "importance": "尽量背",
+    "question": "SOA的设计原则",
+    "answer": "(1)明确的接口定义\n(2)自包含与模块化\n(3粗粒度\n(4松栖合\n(5)互操作性、兼容性和策略声明",
+    "memory": "接包粗松互"
+  },
+  {
+    "id": 63,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 30,
+    "importance": "尽量背",
+    "question": "SOA的技术内容",
+    "answer": "(1)服务封装\n(2)服务编排\n(3)服务注册与发现\n(4)服务治理\n(5)服务安金\n(6)服务可靠性和可用性",
+    "memory": "封排注治安可"
+  },
+  {
+    "id": 64,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 31,
+    "importance": "尽量背",
+    "question": "SOA的主要适用场景",
+    "answer": "(1)组织级应用集成\n(2)业务流程管理\n(3)系统扩展和重用\n(4)云计算和微服务架构\n(5)跨平台集成",
+    "memory": "主业用云台"
+  },
+  {
+    "id": 65,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 32,
+    "importance": "尽量背",
+    "question": "软件工厂的构成",
+    "answer": "(1)专业人员\n(2)基础设施和硬件\n(3)工具和技术\n(4)流程规范和方法论\n(5)质量管理",
+    "memory": "人件工法质"
+  },
+  {
+    "id": 66,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 33,
+    "importance": "尽量背",
+    "question": "软件工厂建设方法的主要内容",
+    "answer": "(1)组织建设\n(2)资源部署\n(3)业务管理\n(4)体系保障",
+    "memory": "组织管他"
+  },
+  {
+    "id": 67,
+    "chapter": "第5章 应用系统规划",
+    "chapterIndex": 2,
+    "seq": 34,
+    "importance": "尽量背",
+    "question": "软件项目交付的具体内容",
+    "answer": "(1)发布管理\n(2)安金性检查\n(3)事件响应计划",
+    "memory": "发安检 | 监狱风声响,吃亏"
+  },
+  {
+    "id": 68,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 1,
+    "importance": "重点背",
+    "question": "云资源规划的重要性和目标",
+    "answer": "(1)提高效率\n(2)降低成本\n(3)确保可扩展性\n(4)提高可靠性和弹性\n(5)支持业务需求",
+    "memory": "高低也可靠"
+  },
+  {
+    "id": 69,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 2,
+    "importance": "重点背",
+    "question": "云资源规划的关键要素",
+    "answer": "(1)业务需求分析\n(2)资源评估和规划\n(3)预算管理\n(4)安全和合规性\n(5)弹性和可扩展性\n(6性能优化\n(7监控和管理",
+    "memory": "谈话间叶子愈合"
+  },
+  {
+    "id": 70,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 3,
+    "importance": "必须背",
+    "question": "云资源规划的基本流程",
+    "answer": "(1)需求收集\n(2)资源评估和规划\n(3)预算管理\n(4)设计与实施\n(5)持续优化",
+    "memory": "集资算计吃"
+  },
+  {
+    "id": 71,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 4,
+    "importance": "重点背",
+    "question": "云计算架构的要素",
+    "answer": "(1)服务类型\n(2)服务模式\n(3)内部特征\n(4)外邮特征",
+    "memory": "内外形式"
+  },
+  {
+    "id": 72,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 5,
+    "importance": "尽量背",
+    "question": "云计算的类型",
+    "answer": "(1公有云\n(2)私有云\n(3)混合云",
+    "memory": "混公司"
+  },
+  {
+    "id": 73,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 6,
+    "importance": "尽量背",
+    "question": "云计算架构的内部特征",
+    "answer": "(1)虚拟化\n(2)弹性扩展\n(3)自动化管理\n(4)多租户支持\n(5)资源编排和管理",
+    "memory": "虚扩自多源"
+  },
+  {
+    "id": 74,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 7,
+    "importance": "尽量背",
+    "question": "云计算架构的外部特征",
+    "answer": "(1)可靠性和可用性\n(2)安全性\n(3)网络连接性\n(4)成本效益",
+    "memory": "本可安连"
+  },
+  {
+    "id": 75,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 8,
+    "importance": "重点背",
+    "question": "云计算的服务模式",
+    "answer": "(1)IaaS(InfrastructureasaService)\n(2)PaaS(PlatformasaService)\n(3)SaaS(SoftwareasaService)\n第1o页\n(4)FaaS(FunctionasaService)\n【无需口诀,直接背】",
+    "memory": ""
+  },
+  {
+    "id": 76,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 9,
+    "importance": "尽量背",
+    "question": "IaaS的优点",
+    "answer": "【2025年案\n例真题\n(I是活性\n(2)可扩展性\n(3)高可用性和可靠性\n(4)成本效益",
+    "memory": "本可扩活"
+  },
+  {
+    "id": 77,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 10,
+    "importance": "尽量背",
+    "question": "IaaS的适用场景",
+    "answer": "(1)Web应用程序部署\n(2)大规模数据处理\n(3)备份和灾难恢复",
+    "memory": "Web,大规模,灾备"
+  },
+  {
+    "id": 78,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 11,
+    "importance": "尽量背",
+    "question": "PaaS的优点",
+    "answer": "【2025年\n(1)灵活性\n(2)简化部署和管理\n(3)可扩展性\n(4)高可用性和可靠性",
+    "memory": "简可扩活"
+  },
+  {
+    "id": 79,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 12,
+    "importance": "尽量背",
+    "question": "PaaS的适用场景",
+    "answer": "(1)Web应用程序开发\n(2)移动应用程序开发\n(3)物联网应用程序开发\n(4)大数据和人工智能应用程序开发",
+    "memory": "Web,移动,物联网,数智"
+  },
+  {
+    "id": 80,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 13,
+    "importance": "尽量背",
+    "question": "SaaS的优点",
+    "answer": "【2025年\nI)方便性\n2)可意性\n(3)可扩展性\n(4)成本效益",
+    "memory": "本可扩便"
+  },
+  {
+    "id": 81,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 14,
+    "importance": "尽量背",
+    "question": "SaaS的适用场景",
+    "answer": "(1)办公软件,如在线文档编辑、电子表格、项\n目管理工具等\n(2)客户关系管理(CRM),如销售管理、市场营\n铕、客户支持等\n(3)人力资源(HR)管理,如员工招聘、培训、绩\n效管理等\n(4)供应链管理(SCM),如订单管理、物流配送、\n库存管理等",
+    "memory": "人工迎客"
+  },
+  {
+    "id": 82,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 15,
+    "importance": "尽量背",
+    "question": "FaaS的优点",
+    "answer": "【2025年\n(1)吴活性\n(2)可伸缩性\n(3)可靠性\n(4)高效性",
+    "memory": "高考神活"
+  },
+  {
+    "id": 83,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 16,
+    "importance": "尽量背",
+    "question": "FaaS的适用场景",
+    "answer": "(1)微服务架构\n(2)事件驱动架构\n(3)云原生应用",
+    "memory": "微事云"
+  },
+  {
+    "id": 84,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 17,
+    "importance": "尽量背",
+    "question": "计算资源规划的范国",
+    "answer": "(1)硬件资源规划\n(2)虚拟化\n(3容器化\n(4)弹性扩展和负载均衡\n(5)容量规划和预测\n(6资源管理和调度",
+    "memory": "硬融资,均虚荣 | 弹性虚荣自均匀"
+  },
+  {
+    "id": 85,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 18,
+    "importance": "重点背",
+    "question": "计算资源规划的关键步骤",
+    "answer": "(1)需求分析\n(2)容量规划\n(3云服务选择\n(4)虚拟化策略\n(5)安金性考虑\n(6咸本效益分析\n(7)持续监控和维护",
+    "memory": "虚荣云化全程序"
+  },
+  {
+    "id": 86,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 19,
+    "importance": "尽量背",
+    "question": "存储资源规划的定义和范围",
+    "answer": "(1)存储类型选择\n(2)存储容量规划\n(3)数据备份和冗余\n(4)存储性能优化\n(5)数据安全和隔离\n(6存储管理和调度",
+    "memory": "安倍荣幸掉泪"
+  },
+  {
+    "id": 87,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 20,
+    "importance": "尽量背",
+    "question": "存储资源和技术的类型",
+    "answer": "(1)直接附加存储\n(2)网络附加存储\n(3)存储区域网络\n(4)对象存储\n(5)云存储\n(6)分布式文件系统\n(7)虚拟化存储",
+    "memory": "知网区分像云泥"
+  },
+  {
+    "id": 88,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 21,
+    "importance": "重点背",
+    "question": "存储资源规划的一般步骤",
+    "answer": "(1)收集需求\n(2)分析和评估存储需求\n(3)技术选择\n(4)架构设计\n(5)安全规划\n(6容量规划\n()性能优化\n(8)管理和监控\n(9)定期评估和调整",
+    "memory": "收瓶技,家安荣,性坚定"
+  },
+  {
+    "id": 89,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 22,
+    "importance": "尽量背",
+    "question": "云数据中心的设计原则",
+    "answer": "(1)可用性\n(2)冗余性\n(3)弹性\n(4)可扩展性\n(5)性能优化\n(6安全和隐私\n(7)灵活性\n(8)可管理性\n(9)节能和环保",
+    "memory": "用余弹,扩优安,活管环"
+  },
+  {
+    "id": 90,
+    "chapter": "第6章 云资源规划",
+    "chapterIndex": 3,
+    "seq": 23,
+    "importance": "尽量背",
+    "question": "云数据中心的要素",
+    "answer": "(1)面向服务\n(2)资源池化\n(3)高效智能\n(4)按需供给\n(5)低碳环保",
+    "memory": "按面知高低"
+  },
+  {
+    "id": 91,
+    "chapter": "第7章 网络环境规划",
+    "chapterIndex": 4,
+    "seq": 1,
+    "importance": "尽量背",
+    "question": "信息网络系统的功能模块",
+    "answer": "(1)网络传榆平台\n(2)网络和应用服务平台\n(3)安全服务平台\n(4)网络管理和维护平台\n(5)环境系统",
+    "memory": "传用全维环"
+  },
+  {
+    "id": 92,
+    "chapter": "第7章 网络环境规划",
+    "chapterIndex": 4,
+    "seq": 2,
+    "importance": "重点背",
+    "question": "广域网规划的主要内容",
+    "answer": "(1)建设背景\n(2)需求分析\n(3)项目预算\n(4)技术方向\n(5)网络拓补结构设计\n(6)IP地址等逻解资源规划",
+    "memory": "辈分算计网址"
+  },
+  {
+    "id": 93,
+    "chapter": "第7章 网络环境规划",
+    "chapterIndex": 4,
+    "seq": 3,
+    "importance": "重点背",
+    "question": "局域网规划重点关注的内容",
+    "answer": "(1)VLAN划分\n(2)VLAN编号\n(3)VLAN间路由设计\n(4)STP设计\n(5)DHCP设计",
+    "memory": "分他边路哈"
+  },
+  {
+    "id": 94,
+    "chapter": "第7章 网络环境规划",
+    "chapterIndex": 4,
+    "seq": 4,
+    "importance": "重点背",
+    "question": "无线网规划应重点关注的内容",
+    "answer": "点背\n(1)无线频率规划\n(2)无线传输覆盖范团规划\n(3)无线传输容量规划\n(4)无线基站站址规划\n(5)无线组网规划",
+    "memory": "贫富量机主"
+  },
+  {
+    "id": 95,
+    "chapter": "第7章 网络环境规划",
+    "chapterIndex": 4,
+    "seq": 5,
+    "importance": "必须背",
+    "question": "网络整体规划的重点事项",
+    "answer": "(1)网络管理维护\n(2)网络安金\n(3)机房建设\n(4)综合布线\n(5)监拉系统\n(6)节能降耗",
+    "memory": "网安集中简介"
+  },
+  {
+    "id": 96,
+    "chapter": "第7章 网络环境规划",
+    "chapterIndex": 4,
+    "seq": 6,
+    "importance": "尽量背",
+    "question": "网络管理的功能",
+    "answer": "(1)故障管理\n(2)配置管理\n(3)性能管理\n(4)计费管理\n(5)安金管理",
+    "memory": "智障能记全"
+  },
+  {
+    "id": 97,
+    "chapter": "第7章 网络环境规划",
+    "chapterIndex": 4,
+    "seq": 7,
+    "importance": "尽量背",
+    "question": "网络安全管理的重点内容",
+    "answer": "(1)安全组织和责任\n(2)风险管理工作机制\n(3)应急处理工作机制\n(4)容灾备份工作机制\n(5)制定系统上线、切换办法及安全运维方案",
+    "memory": "知己逢悲伤"
+  },
+  {
+    "id": 98,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 1,
+    "importance": "尽量背",
+    "question": "数据资源规划的作用",
+    "answer": "(1)提质增效\n(2)缓解“数据孤岛”问题\n(3)标准化与共享\n(4)市场化发展",
+    "memory": "替换标识"
+  },
+  {
+    "id": 99,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 2,
+    "importance": "重点背",
+    "question": "数据资源规划的方法",
+    "answer": "(1)基于稳定信息过程的方法\n(2)基于稳定信息结构的方法\n(3)基于指标能力的方法\n【无需口诀,直接背】",
+    "memory": "职业梳理工具链"
+  },
+  {
+    "id": 100,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 3,
+    "importance": "尽量背",
+    "question": "基于稳定信息过程的方法的内容",
+    "answer": "(1)可行性分析\n(2)确定目标和范围\n(3)准备\n(4)业务活动研究\n(5)建立业务逻解模型\n(6)导出开建立数据模型\n7)建立管理标准\n(8)设计主题数据库\n(9)数据的分布分析\n(1O制定方案\n(11)审核、评价方案",
+    "memory": "分标准,验页数,关注不防身"
+  },
+  {
+    "id": 101,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 4,
+    "importance": "尽量背",
+    "question": "基于稳定信息过程的方法规划过程中 需注意的问题",
+    "answer": "(1)数据资源规划的开发方法,必须来自最高层\n的策划\n(2)数据资源规划的基础是建立业务模型和数据\n模型\n(3)数据资源规划的核心是模型分析\n(4)数据资源规划的重点是建立主题数据库\n(5)系统建设要与管理体制相互适应",
+    "memory": "高层策划,基础模型,核心分析,重点主题库,体制适应"
+  },
+  {
+    "id": 102,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 5,
+    "importance": "必须背",
+    "question": "基于稳定信息结构的数据资源规划方 法的步骤",
+    "answer": "(1)确定目标与系统边界\n(2)获取初始数据集\n(3)建立核心数据集\n(4)完善目标数据集\n(5)建立信息模型",
+    "memory": "订货建完模"
+  },
+  {
+    "id": 103,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 6,
+    "importance": "重点背",
+    "question": "建立核心数据集的步骤",
+    "answer": "(1)数据项审查\n(2)主题审查\n(3)功能审查\n(4)任务审查\n(5)核心数据集审查",
+    "memory": "向主公任性"
+  },
+  {
+    "id": 104,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 7,
+    "importance": "必须背",
+    "question": "基于指标能力的数据资源规划步骤",
+    "answer": "(1)决策评估收集\n(2)支排指标分析\n(3)指标体系构建\n(4)建立指标数据模型并分析数据集\n(5)数据子集融合\n(6)核心数据集的一致性检验\n(7)核心数据集评价\n(8)完善目标数据集\n(9)完咸数据资源规划",
+    "memory": "绝城自摸喝一瓶沐橙"
+  },
+  {
+    "id": 105,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 8,
+    "importance": "尽量背",
+    "question": "集中式数据架构的特点",
+    "answer": "(1)数据集中存储\n(2)数据处理集中\n(3)数据安全性高",
+    "memory": "集中存储,集中处理,安全性高"
+  },
+  {
+    "id": 106,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 9,
+    "importance": "尽量背",
+    "question": "数据标准化的内容",
+    "answer": "(1)建立数据标准体系\n(2)元数据标准化\n(3)数据元标准化\n(4)数据分类与编码标准化",
+    "memory": "减员缘分"
+  },
+  {
+    "id": 107,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 10,
+    "importance": "尽量背",
+    "question": "元数据的作用",
+    "answer": "(1)描述\n(2)定位\n(3寻找或发据\n(4)评价\n(5)选择",
+    "memory": "术位找评选"
+  },
+  {
+    "id": 108,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 11,
+    "importance": "尽量背",
+    "question": "数据分类的基本原则",
+    "answer": "(1)稳定性\n2)系统性\n(3)可扩充性\n(4)综合实用性\n(5)兼容性",
+    "memory": "稳系扩用兼"
+  },
+  {
+    "id": 109,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 12,
+    "importance": "尽量背",
+    "question": "数据编码的基本原则",
+    "answer": "(1)唯一性\n(2)医配性\n(3)可扩充性\n(4)简活性",
+    "memory": "一匹扩简"
+  },
+  {
+    "id": 110,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 13,
+    "importance": "重点背",
+    "question": "数据治理的活动",
+    "answer": "(1)规划组织的数据治理\n(2)制定数据治理战略\n(3)实施数据治理\n(4)嵌入数据治理",
+    "memory": "硅脂是钱"
+  },
+  {
+    "id": 111,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 14,
+    "importance": "尽量背",
+    "question": "数据质量的维度",
+    "answer": "(1)一致性\n2)完整性\n(3)合理性\n(A)唯一性\n(5)有效性",
+    "memory": "一合唯有完"
+  },
+  {
+    "id": 112,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 15,
+    "importance": "尽量背",
+    "question": "数据质量管理的原则",
+    "answer": "(1)重要性\n(2)全生命周期管理\n3)预防\n(4)根因修正\n(5治理\n(6标准盈动\n(7客观测量和透明度\n(8嵌入业务流程\n(9)系统磁制执行",
+    "memory": "要命防,因自驱,可牵强"
+  },
+  {
+    "id": 113,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 16,
+    "importance": "尽量背",
+    "question": "数据质量的活动",
+    "answer": "(1)定义高质量数据\n(2)定义数据质量战略\n(3)识别关健数据和业务规则\n(4)执行初始数据质量评估\n(5)识别改进方向并确定优先排序\n(6)定义数据质量改进目标\n(7)开发和部署数据质量操作",
+    "memory": "定义数据,定义战略,识别规则,执行评估,识别方向,定义目标,开发操作"
+  },
+  {
+    "id": 114,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 17,
+    "importance": "尽量背",
+    "question": "数据安全的指导原则",
+    "answer": "(1)协同合作\n(2)企业统筹\n(3主动管理\n(4)明确责任\n(5)元数据驱动\n(6)减少接触以降低风险",
+    "memory": "协统主责元减"
+  },
+  {
+    "id": 115,
+    "chapter": "第8章 数据资源规划",
+    "chapterIndex": 5,
+    "seq": 18,
+    "importance": "尽量背",
+    "question": "数据安全的活动",
+    "answer": "(1)识别数据安全需求\n(2)制定数据安全制度\n(3)定义数据安全细则\n(4)评估当前安金风险\n(5)实施控制和规程",
+    "memory": "识别需求,制定制度,定义细则,评估风险,实施控制"
+  },
+  {
+    "id": 116,
+    "chapter": "第9章 信息安全规划",
+    "chapterIndex": 6,
+    "seq": 1,
+    "importance": "尽量背",
+    "question": "信息安全的基本属性",
+    "answer": "(1)保密性\n(2)完整性\n3)可用性\n(A)可控性\n(5)不可否认性",
+    "memory": "不控密用丸"
+  },
+  {
+    "id": 117,
+    "chapter": "第9章 信息安全规划",
+    "chapterIndex": 6,
+    "seq": 2,
+    "importance": "尽量背",
+    "question": "信息安全规划的原则",
+    "answer": "(1)系统性\n(2)适用性\n(3)时效性\n(A)确定性\n(5)可行性\n(6)易用性\n7)合规性",
+    "memory": "行易定时用系规"
+  },
+  {
+    "id": 118,
+    "chapter": "第9章 信息安全规划",
+    "chapterIndex": 6,
+    "seq": 3,
+    "importance": "重点背",
+    "question": "信息安全规划的注意事项",
+    "answer": "(1)追求有效益的安全\n(2)信息安全战略的校准\n(3)基于业务的风险理解\n(4)识别出合规性要求",
+    "memory": "效益,战略,风险,合规"
+  },
+  {
+    "id": 119,
+    "chapter": "第9章 信息安全规划",
+    "chapterIndex": 6,
+    "seq": 4,
+    "importance": "尽量背",
+    "question": "信息系统安全保障模型的维度",
+    "answer": "(1)保障要素\n(2)生命周期\n(3)能力成热度",
+    "memory": "要命熟"
+  },
+  {
+    "id": 120,
+    "chapter": "第9章 信息安全规划",
+    "chapterIndex": 6,
+    "seq": 5,
+    "importance": "必须背",
+    "question": "信息安全规划的主要内容",
+    "answer": "(1)关注利益相关方的安全诉求\n(2)信息安金组织体系规划\n(3)信息安全管理体系规划\n(4)信息安全技术体系规划\n(5)信息安全运营体系规划",
+    "memory": "主营艺术馆"
+  },
+  {
+    "id": 121,
+    "chapter": "第10章 云原生系统规划",
+    "chapterIndex": 7,
+    "seq": 1,
+    "importance": "尽量背",
+    "question": "云原生代码的分类",
+    "answer": "(1)业务代码\n(2)三方软件\n(3)处理非功能特性的代码",
+    "memory": "三爷能"
+  },
+  {
+    "id": 122,
+    "chapter": "第10章 云原生系统规划",
+    "chapterIndex": 7,
+    "seq": 2,
+    "importance": "重点背",
+    "question": "云原生架构的设计原则",
+    "answer": "(I服务化\n(2)弹性\n(3可观测\n(4)韧性\n(5)所有过程自动化\n(6零信任\n(7架构持续演进",
+    "memory": "官人复谈志玲家"
+  },
+  {
+    "id": 123,
+    "chapter": "第10章 云原生系统规划",
+    "chapterIndex": 7,
+    "seq": 3,
+    "importance": "尽量背",
+    "question": "云原生常用的架构模式",
+    "answer": "(1)服务化架构\n(2)Mesh化架构\n(3)Serverless\n(4)存储计算分离\n(5)分布式事务\n(6可观测架构\n(7事件驱动架构\n【间4】云原生架构的优势?(尽量背)\n(1)高可扩展性\n(2)高可用性\n(3)灵活性\n(A安金性\n(5)成本效益\n6)高度自动化",
+    "memory": "服务,Mesh,Serverless,分离,分布,观测,事件 | 安成货站自用"
+  },
+  {
+    "id": 124,
+    "chapter": "第10章 云原生系统规划",
+    "chapterIndex": 7,
+    "seq": 4,
+    "importance": "必须背",
+    "question": "云原生架构规划实施路线图的步骤",
+    "answer": "(1)微服务采用及运行环境容器云平台构建\n(2)服务管理和治理\n(3)持续交付及安全\n(4)自服务敏捷响应基础设施\n(5)增强生产环境韧性和安全性",
+    "memory": "云里教自强"
+  },
+  {
+    "id": 125,
+    "chapter": "第11章 信息系统治理",
+    "chapterIndex": 8,
+    "seq": 1,
+    "importance": "尽量背",
+    "question": "IT治理的主要目标",
+    "answer": "(1)与业务目标一致\n(2)有效利用信息与数据资源\n(3)风险管理",
+    "memory": "治校风"
+  },
+  {
+    "id": 126,
+    "chapter": "第11章 信息系统治理",
+    "chapterIndex": 8,
+    "seq": 2,
+    "importance": "重点背",
+    "question": "IT治理的核心内容",
+    "answer": "(1)组织职责\n(2)战略匹配\n(3)资源管理\n(4)价值交付\n(5)风险管理\n(6绩效管理",
+    "memory": "疯子租架战机"
+  },
+  {
+    "id": 127,
+    "chapter": "第11章 信息系统治理",
+    "chapterIndex": 8,
+    "seq": 3,
+    "importance": "重点背",
+    "question": "IT治理活动的主要任务",
+    "answer": "第1z页\n(1)金局统筹\n(2)价值导向\n(3)机制保障\n(4)创新发展\n(5)文化助推",
+    "memory": "全价推新机"
+  },
+  {
+    "id": 128,
+    "chapter": "第11章 信息系统治理",
+    "chapterIndex": 8,
+    "seq": 4,
+    "importance": "重点背",
+    "question": "IT审计流程的阶段",
+    "answer": "(1)审计准备\n(2)审计实施\n(3)审计终结\n(4后续审计",
+    "memory": "准时终序"
+  },
+  {
+    "id": 129,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 1,
+    "importance": "必须背",
+    "question": "信息系统服务管理的主要活动",
+    "answer": "(1)服务战略规划\n(2)服务设计实现\n(3)服务运营提升\n(4)服务退役终止\n(5)持续改进与监督",
+    "memory": "战机应推进"
+  },
+  {
+    "id": 130,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 2,
+    "importance": "必须背",
+    "question": "服务战略规划的主要活动",
+    "answer": "(1)规划设计活动\n(2)服务目录管理\n(3)服务需求识别\n(4)服务级别设计",
+    "memory": "无需口诀,直接背"
+  },
+  {
+    "id": 131,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 3,
+    "importance": "尽量背",
+    "question": "服务目录管理的步骤",
+    "answer": "(1)成立管理小组\n(2)列举服务清单\n(3)确定服务类别与代码\n(4)编制服务详述\n(5)评审并发布服务目录\n(6)完善服务目录",
+    "memory": "组单类述评善"
+  },
+  {
+    "id": 132,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 4,
+    "importance": "尽量背",
+    "question": "客户对信息系统服务的需求",
+    "answer": "(1)可用性需求\n(2)连续性需求\n(3)服务能力需求\n(4)信息安全需求\n(5)价格需求\n(6)服务报告需求",
+    "memory": "可续能安家宝"
+  },
+  {
+    "id": 133,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 5,
+    "importance": "尽量背",
+    "question": "可用性的相关指标",
+    "answer": "(1)平均无故障时间(MTBF)=系统运行时间/系\n统在运行时间的故障次数\n(2)平均故障修复时间(MTTR)=系统故障耗时/\n故障次数\n(3)平均故障间隔(MTBSD)=平均无故障时间+平\n均故障修复时间",
+    "memory": "无需口诀,直接背"
+  },
+  {
+    "id": 134,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 6,
+    "importance": "尽量背",
+    "question": "典型服务报告的内容",
+    "answer": "(1)按照既定服务水平目标衡量的服务绩效\n(2)主要工作的绩效报告\n(3)工作的特点和工作量信息\n(4)某段时间的趋势信息\n(5)报告中要包含未来计划工作的信息",
+    "memory": "服务绩效,绩效报告,工作特点,趋势信息,未来工作"
+  },
+  {
+    "id": 135,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 7,
+    "importance": "尽量背",
+    "question": "SLA、OLA、UC的定义",
+    "answer": "(1)服务级别协议(SLA)是在一定成本控制下,为\n保障服务的性能和可靠性,服务供方与客户间\n定义的一种双方认可的协定\n(2)运营级别协议(OLA)是与某个内部信息服务\n部门就某项信息系统服务所签订的后台协议\n(3)支持合同(UC)是指服务供需双方签订的有\n关服务实施的正式合同",
+    "memory": "无需口诀,直接背"
+  },
+  {
+    "id": 136,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 8,
+    "importance": "必须背",
+    "question": "服务设计实现的主要活动",
+    "answer": "(1)服务模式设计\n(2)人员要素设计\n(3)资源要素设计\n(4)技术要素设计\n(5)过程要素设计",
+    "memory": "莫机智过人"
+  },
+  {
+    "id": 137,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 9,
+    "importance": "尽量背",
+    "question": "信息系统服务模式的设计考虑因素",
+    "answer": "(1)选择的服务模式与客户可用性、连续性、安\n全性等方面的服务需求相一致\n(2)服务供方的人员和资源配置与所设计的服务\n模式相匹配\n(3)服务供方具备同时提供多种服务模式的能力,\n能够根据客户需求的变化,及时对服务模式进\n行调整",
+    "memory": "模式一致,人员匹配,多种模式"
+  },
+  {
+    "id": 138,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 10,
+    "importance": "重点背",
+    "question": "人员要素设计的内容",
+    "answer": "(1)人员岗位和职责设计\n(2)人员绩效方案设计\n(3)人员培训方案设计",
+    "memory": "为校训"
+  },
+  {
+    "id": 139,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 11,
+    "importance": "尽量背",
+    "question": "人员要素设计的目标",
+    "answer": "(1)确保服务团队组织架构与服务需求和服务模\n式相适应\n(2)确保配置的服务人员数量能同时满足服务和\n成本两方面的需求\n(3)确保服务人员的能力持续满足服务的需求\n(4)保持服务人员稳定的工作状态\n(5)保持服务人员的连续性",
+    "memory": "架构适应,数量满足,能力满足,稳定状态,人员连续"
+  },
+  {
+    "id": 140,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 12,
+    "importance": "尽量背",
+    "question": "信息系统服务团队的主要岗位",
+    "answer": "(1)管理岗\n(2)技术支持岗\n③操作商",
+    "memory": "超管记"
+  },
+  {
+    "id": 141,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 13,
+    "importance": "尽量背",
+    "question": "人员绩效方案设计的活动",
+    "answer": "(1)确定绩效指标\n(2)明确考核信息来源\n(3)制定绩效指标计算方法\n(4)定义绩效考核周期\n(5)设计绩效考核策略",
+    "memory": "只愿算周测"
+  },
+  {
+    "id": 142,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 14,
+    "importance": "尽量背",
+    "question": "人员培训方案设计的活动",
+    "answer": "(1)培训需求分析\n(2)培训内容设计\n(3)培训实施过程设计\n(4)培训效果评价方法设计",
+    "memory": "虚荣成果"
+  },
+  {
+    "id": 143,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 15,
+    "importance": "重点背",
+    "question": "资源要素设计的内容",
+    "answer": "(1)服务工具\n(2)服务台\n(3)备件库\n(4)知识库",
+    "memory": "工服自备"
+  },
+  {
+    "id": 144,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 16,
+    "importance": "尽量背",
+    "question": "常见的信息系统服务工具",
+    "answer": "(1)监控类工具\n(2)过程管理类工具\n(3)其他工具",
+    "memory": "见过他"
+  },
+  {
+    "id": 145,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 17,
+    "importance": "尽量背",
+    "question": "服务台设计的注意事项",
+    "answer": "(1)设置专门的沟通渠道作为与需方的联络点\n(2)设定专人负责服务请求的处理\n(3)针对沟通渠道整合服务过程,建立管理制度",
+    "memory": "连人整"
+  },
+  {
+    "id": 146,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 18,
+    "importance": "尽量背",
+    "question": "备件库设计的注意事项",
+    "answer": "(1)备件响应方式和级别定义,能够满足SLA所\n约定的备件支持\n(2)备件供应商管理,能够规范备件的采购过程,\n对供应商进行选择和评价\n(3)备件出入库管理,能够对入库备件进行标识,\n规范备件的使用和核销,备件物品的账务管理\n(4)备件可用性管理,能够定期对备件状态进行\n检测,以确保其功能满足运行维护需求",
+    "memory": "响应方式和级别,供应商,出入库,可用性"
+  },
+  {
+    "id": 147,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 19,
+    "importance": "尽量背",
+    "question": "知识库设计的注意事项",
+    "answer": "(1)针对常见问题的描述、分析和解决方法建立\n知识库\n(2)确保整个组织内的知识是可用的、可共享的\n(3)选择一种合适的知识管理策略\n(4)知识库具备知识的添加、更新和查询功能\n(5)针对知识管理要求制定相关管理制度,并进\n行知识生命周期管理",
+    "memory": "建库,共享,策略,更新,制度"
+  },
+  {
+    "id": 148,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 20,
+    "importance": "重点背",
+    "question": "技术要素设计的内容",
+    "answer": "(1)技术研发\n(2)发现问题的技术\n(3)解决问题的技术",
+    "memory": "研发姐"
+  },
+  {
+    "id": 149,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 21,
+    "importance": "尽量背",
+    "question": "发现问题的技术",
+    "answer": "(1)制订监控指标及阀值表\n(2)制订测试环境建设计划\n【无需口诀,直接背】",
+    "memory": ""
+  },
+  {
+    "id": 150,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 22,
+    "importance": "尽量背",
+    "question": "解决问题的技术",
+    "answer": "(1)制订技术活动标准操作流程\n(2)制订应急预案\n(3)完成知识转移",
+    "memory": "刘安转"
+  },
+  {
+    "id": 151,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 23,
+    "importance": "重点背",
+    "question": "信息系统服务管理过程有哪些",
+    "answer": "(1)服务级别管理过程\n(2)服务报告管理过程\n(3)事件管理过程\n(4)问题管理过程\n(5)配置管理过程\n(6)变更管理过程\n7)发布管理过程\n(8)信息安全管理过程",
+    "memory": "急报问事,自变不安"
+  },
+  {
+    "id": 152,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 24,
+    "importance": "尽量背",
+    "question": "服务级别管理过程设计的主要活动",
+    "answer": "(1)建立服务目录,签订服务级别协议\n(2)建立SLA考核评估机制,包括SLA完成情况、\n第2o页\n达成率等\n(3)制定改进及跟踪验证机制",
+    "memory": "建目录,建机制,定改进"
+  },
+  {
+    "id": 153,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 25,
+    "importance": "尽量背",
+    "question": "服务级别管理的关键指标",
+    "answer": "(1)服务目录定义的完整性\n(2)签订服务级别协议文件的规范性\n(3)SLA考核评估机制的有效性和完整性",
+    "memory": "完整性,规范性,有效性"
+  },
+  {
+    "id": 154,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 26,
+    "importance": "尽量背",
+    "question": "服务报告管理过程设计的主要活动",
+    "answer": "(1)确定与服务报告过程一致的活动,包括建立、\n审批、分发、归档等\n(2)制订服务报告计划,包括提交方式、时间、\n需方接收对象等\n(3)建立服务报告模板,包括格式、提纲等",
+    "memory": "活动,计划,模板"
+  },
+  {
+    "id": 155,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 27,
+    "importance": "尽量背",
+    "question": "服务报告管理的关键指标",
+    "answer": "(1)服务报告过程的完整性\n(2)服务报告的及时性、准确性",
+    "memory": "完整性,及时性、准确性"
+  },
+  {
+    "id": 156,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 28,
+    "importance": "尽量背",
+    "question": "事件管理过程设计的主要活动",
+    "answer": "(1)确定与事件管理过程一致的活动,包括事件\n受理、分类分级、初步支持、调查诊断、解决、\n进度监控与跟踪、关闭等\n(2)建立事件分类、分级机制\n(3)建立事件升级机制\n(4)建立事件满意度调查机制\n(5)建立事件解决评估机制,包括事件及时解决\n率、事件平均解决时间等",
+    "memory": "活动,分类,升级,调查,评估"
+  },
+  {
+    "id": 157,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 29,
+    "importance": "尽量背",
+    "question": "事件管理的关键指标",
+    "answer": "(1)事件管理过程的完整性、有效性\n(2)事件解决评估机制的有效性",
+    "memory": "完整性、有效性,有效性"
+  },
+  {
+    "id": 158,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 30,
+    "importance": "尽量背",
+    "question": "问题管理过程设计的主要活动",
+    "answer": "(1)确定与问题管理过程一致的活动,包括问题\n建立、分类、调查和诊断、解决、错误评估、\n关闭等\n(2)建立问题分类管理机制,包括问题的影响范\n围、重要程度、紧急程度并确定优先级\n(3)建立问题导入知识库机制\n(4)建立问题解决评估机制,包括问题解决率、\n问题平均解决时间等",
+    "memory": "活动,分类,导入,评估"
+  },
+  {
+    "id": 159,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 31,
+    "importance": "尽量背",
+    "question": "问题管理的关键指标",
+    "answer": "(1)间题管理过程的完整性\n(2)问题解决评估机制的有效性",
+    "memory": "完整性,有效性"
+  },
+  {
+    "id": 160,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 32,
+    "importance": "尽量背",
+    "question": "配置管理过程设计的主要活动",
+    "answer": "(1)确定与配置管理过程一致的活动,包括识别、\n记录、更新和审计等\n(2)建立配置数据库管理机制\n(3)建立配置项审计机制",
+    "memory": "活动,管理,审计"
+  },
+  {
+    "id": 161,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 33,
+    "importance": "尽量背",
+    "question": "配置管理的关键指标",
+    "answer": "(1)配置管理过程的完整性\n(2)配置数据的准确、完整、有效、可用、可追\n溯\n(3)配置项审计机制的有效性",
+    "memory": "完整性,可追溯,有效性"
+  },
+  {
+    "id": 162,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 34,
+    "importance": "尽量背",
+    "question": "变更管理过程设计的主要活动",
+    "answer": "(1)确定与变更管理过程一致的活动,包括请求、\n评估、审核、实施、确认和回顾等\n(2)建立变更类型和范围的管理机制\n(3)建立变更过程和结果的评估机制,包括未经\n批准的变更数量及占比、不同类型的变更数量\n及占比、不成功的变更数量及占比、取消的变\n更数量及占比、变更关联的配置数",
+    "memory": "活动,管理,评估"
+  },
+  {
+    "id": 163,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 35,
+    "importance": "尽量背",
+    "question": "变更管理的关键指标",
+    "answer": "(1)变更管理过程的完整性\n(2)变更记录的完整性",
+    "memory": "完整性,完整性"
+  },
+  {
+    "id": 164,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 36,
+    "importance": "尽量背",
+    "question": "发布管理过程设计的主要活动",
+    "answer": "(1)确定与发布管理过程一致的活动,包括规划、\n设计、建设、配置和测试等\n(2)建立发布类型和范围的管理机制\n(3)制定完整的方案,包括发布计划、回退方案、\n发布记录等\n(4)建立发布过程和结果的评估机制,包括发布\n成功率、发布及时率、是否更新配置管理数据\n库等",
+    "memory": "活动,管理,方案,评估"
+  },
+  {
+    "id": 165,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 37,
+    "importance": "尽量背",
+    "question": "发布管理的关键指标",
+    "answer": "(1)发布管理过程的完整性\n(2)发布过程记录的完整性、准确性",
+    "memory": "完整性,完整性、准确性"
+  },
+  {
+    "id": 166,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 38,
+    "importance": "尽量背",
+    "question": "信息安全管理过程设计的主要活动",
+    "answer": "(1)确定与信息安全管理过程一致的活动,包括\n识别、评估、处置和改进等\n(2)建立与信息系统服务要求一致的信息安全策\n略、方针和措施",
+    "memory": "活动,策略、方针和措施"
+  },
+  {
+    "id": 167,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 39,
+    "importance": "尽量背",
+    "question": "信息安全管理的关键指标",
+    "answer": "(1)信息的保密性\n(2)信息的可用性\n(3)信息的完整性",
+    "memory": "密用完"
+  },
+  {
+    "id": 168,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 40,
+    "importance": "必须背",
+    "question": "服务运营提升的主要活动",
+    "answer": "(1)业务关系管理\n(2)服务营铕管理\n(3)服务成本度量\n(4)服务项目预算、核算和结算\n(5)服务外包收益",
+    "memory": "夜宵成预包"
+  },
+  {
+    "id": 169,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 41,
+    "importance": "尽量背",
+    "question": "业务关系管理的内容",
+    "answer": "(1)客户关系管理\n(2)供应商关系管理\n(3)第三方关系管理",
+    "memory": "三客商"
+  },
+  {
+    "id": 170,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 42,
+    "importance": "尽量背",
+    "question": "客户关系管理的活动",
+    "answer": "(1)定期沟通\n(2)日常沟通\n(3)高层拜访\n(4)投诉管理\n(5)表扬管理\n(6满意度调查\n(7)增值服务",
+    "memory": "定日高投阳满增"
+  },
+  {
+    "id": 171,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 43,
+    "importance": "尽量背",
+    "question": "供应商关系管理的日标",
+    "answer": "(1)与供应商建立互信、有效的协作关系\n(2)整合资源,共同开拓保持客户\n(3)与供应商建立长期、紧密的业务关系\n(4)实现与供应商的合作共赢",
+    "memory": "建立关系,整合资源,业务关系,合作共赢"
+  },
+  {
+    "id": 172,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 44,
+    "importance": "尽量背",
+    "question": "供应商关系管理的活动",
+    "answer": "(1)供应商的选择/推蒋\n(2)供应商审核及管理\n(3)供应商间的协调\n(4)争议处理\n(5)支持合同管理",
+    "memory": "选择,审核,协调,争议,合同"
+  },
+  {
+    "id": 173,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 45,
+    "importance": "尽量背",
+    "question": "第三方关系管理的活动",
+    "answer": "(1)定期沟通\n(2)日常沟通\n(3)信息收集分享\n(4)第三方关系协调\n(5)配合支持第三方工作",
+    "memory": "七日信关公"
+  },
+  {
+    "id": 174,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 46,
+    "importance": "尽量背",
+    "question": "服务营销的过程",
+    "answer": "(1)启动准备阶段:营销准备、营销计划\n(2)调研交流阶段:做好需求调研、写好解决方\n案\n(3)能力展示阶段:做好产品展示、保持持续沟\n通\n(4)服务达成阶段:达成服务协议、做好持续服\n务\n【速记:启动准备,调研交流,能力展示,服\n务达成",
+    "memory": ""
+  },
+  {
+    "id": 175,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 47,
+    "importance": "尽量背",
+    "question": "服务成本度量应考虑的因素",
+    "answer": "(1)服务对象规模\n(2)单位工作量\n(3)调整因子",
+    "memory": "贵公子"
+  },
+  {
+    "id": 176,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 48,
+    "importance": "尽量背",
+    "question": "项目预算的制定步骤",
+    "answer": "(1)识别项目预算收入项与开支项\n(2)划分IT服务项目执行阶段\n(3)形成预算表",
+    "memory": "识别预算,划分阶段,形成预算"
+  },
+  {
+    "id": 177,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 49,
+    "importance": "尽量背",
+    "question": "项目核算的主要内容",
+    "answer": "(1)编制核算记录表\n(2)组织资源使用情况核算\n(3)核算分析与总结",
+    "memory": "编记录表,资源核算,分析与总结"
+  },
+  {
+    "id": 178,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 50,
+    "importance": "尽量背",
+    "question": "衡量项目效益的指标",
+    "answer": "(1)项目投入产出比。R=K/IN=1:N其中,R为\n投入产出比,K为项目投资总额,IN为项目收\n入总额\n(2)项目投资回报率=项目利润/项目投资总额\nx1OO%\n(3)项目净产出是指项目的净利润产出总额,净\n利润需要在收入的基础上扣除所有开支\n(4)人均产出。单位人均产出=净利润总额/人员\n数量\n【无需口诀,直接背】",
+    "memory": ""
+  },
+  {
+    "id": 179,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 51,
+    "importance": "尽量背",
+    "question": "IT服务外包给企业带来的收益",
+    "answer": "(1)成本效益\n(2)效率提升\n(3)降低风险\n(4)专注于主营业务\n(5)管理简单\n(6提升满意度",
+    "memory": "满单业,成校风"
+  },
+  {
+    "id": 180,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 52,
+    "importance": "重点背",
+    "question": "服务退役终止的内容",
+    "answer": "(1)沟通管理\n(2)风险控制\n(3)资源回收\n(4)信息处置",
+    "memory": "沟通,风险,资源,信息"
+  },
+  {
+    "id": 181,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 53,
+    "importance": "尽量背",
+    "question": "服务终止计划的内容",
+    "answer": "(1)服务终止适用的条件\n(2)服务终止的目标与成功要素\n(3)其他各方执行流程的控制\n(4)所有相关方的角色与职责,如需方、外部供\n方、内部团队\n(5)约束、风险与问题\n(6里程碎和交付物\n(7)活动分解和每个活动的描述\n(8)约定的服务终止与责任终止的完成标准\n(9)服务对需方不再有效的时间,服务终止的时\n间\n(10)要终止的服务和其他服务之间的接口将如\n何由其他服务处理\n(11)安排信息安全审查,包括敏感信息的制除等\n(12)确保任何悬而未决的事件、问题、用户请求\n和变更请求的具体内容已与需方达成共识,与\n需方的协议包括由此产生的任何行动",
+    "memory": "条件,目标,流程,角色,约来,交付物,活动,标准,时间,接口,安全,问题"
+  },
+  {
+    "id": 182,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 54,
+    "importance": "尽量背",
+    "question": "服务终止计划评审过程中的注意事 项2",
+    "answer": "(1)参会人员共同评审服务终止计划,明确服务 终止过程中的各方责任 (2)确定在服务终止过程中所涉及的所有任务的 分配 (3)明确在服务终止阶段需要通知或联系的第三 方 (4)确定移交会议可能涉及的部门、人员及议程 (5)服务终止计划需获得供需双方高层的批准, 开取得各利益相关方的接受",
+    "memory": "评审,分配,通知,移交,批准"
+  },
+  {
+    "id": 183,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 55,
+    "importance": "尽量背",
+    "question": "服务移交的内容",
+    "answer": "(1)文件信息移交可包括服务使用手册、服务指\n南、服务维护技术相关文档等\n(2)知识移交可包括服务相关维护知识、服务的\n问题解决方案等\n(3)技能移交可包括服务提供技能、服务维护技\n能、服务改善技能、服务问题发现技能等\n(4)基线移交可包括服务运营环境的服务组件的\n状态及相关属性和设置\n(5)模拟环境移交可包括服务模拟环境的服务组\n件及相关环境组成要素",
+    "memory": "蚊子能现磨—>文件,知识,技能,基线,模拟"
+  },
+  {
+    "id": 184,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 56,
+    "importance": "尽量背",
+    "question": "服务退役终止过程中所面临的风险",
+    "answer": "(1)数据风险\n(2)业务连续性风险\n(3)法律法规风险\n(4)信息安全风险",
+    "memory": "树叶归西"
+  },
+  {
+    "id": 185,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 57,
+    "importance": "尽量背",
+    "question": "服务退役终止过程中资源回收的主要 工作",
+    "answer": "(1)文件归档\n(2)财务资源回收\n(3)人力资源回收\n(4基础设施资源回收",
+    "memory": "人才基建"
+  },
+  {
+    "id": 186,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 58,
+    "importance": "尽量背",
+    "question": "信息转移和清除的具体过程",
+    "answer": "(1)确定要转移或清除的信息资产,列出要转移\n或清除的信息资产清单\n(2)制定信息责产的处理方式和处理流程,如果\n包含敏感或涉密信息,应按照国家相关部门的\n规定进行转移和清除\n(3)按照信息资产处理方式和流程对信息资产进\n行转移和清除,监控实施过程中出现的意外情\n况,并记录信息转移和清除的过程,包括参与\n的人员、转移和清除的方式以及目前信息所处\n的位置等",
+    "memory": "列清单,定流程,转移和清除 | 列清单,定方案,清除或销毁 | 封测知古今"
+  },
+  {
+    "id": 187,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 59,
+    "importance": "尽量背",
+    "question": "服务测量活动的价值",
+    "answer": "(1)验证之前所做的决策是否正确,所做的工作\n是否有效果\n(2)目前的服务在成本、质量、有效性等方面是\n否比之前有所改进\n(3)证明服务改进活动的必要性,并向管理层争\n取必要的资源,以支持服务改进\n(4)指导服务改进活动的方向和目标",
+    "memory": "验证决策,服务改进,争取资源,指导方向"
+  },
+  {
+    "id": 188,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 60,
+    "importance": "尽量背",
+    "question": "服务测量的活动",
+    "answer": "(1)服务人员测量\n(2)服务资源测量\n(3)服务技术测量\n(4)服务过程测量",
+    "memory": "机智过人"
+  },
+  {
+    "id": 189,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 61,
+    "importance": "尽量背",
+    "question": "服务人员测量的活动",
+    "answer": "(1)识别备份工程师对项目的满足度和可用性\n(2)测量人员招聘需求匹配率\n(3)收集培训的应用情况,如培训覆盖率、满意\n度及评价\n(4)人员能力测量,如识别并收集考评团队内部\n最新的人员技能、资历认证等\n(5)服务工作量测量,如根据来电量进行服务台\n人员配比预测等\n(6)岗位职责更新情况,如识别最新组织结构变\n化等\n(7)人员绩效考核分配机制测量,如关注分配比\n例的合理性\n(8)实时监控团队工作状态,如关注员工易动隐\n急等",
+    "memory": "识别可用性,测量匹配率,收集培训情况,能力测量,工作量测量,岗位更新情况,分配机制测量,监控状态"
+  },
+  {
+    "id": 190,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 62,
+    "importance": "尽量背",
+    "question": "服务资源测量的对象",
+    "answer": "(1)信息系统服务运维工具\n(2)服务台\n(3)各件库\n(知识摩",
+    "memory": "工服自备"
+  },
+  {
+    "id": 191,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 63,
+    "importance": "尽量背",
+    "question": "服务台的关键测量指标",
+    "answer": "(1)接听率=服务台人员响应的电话总数量/用\n户呼叫服务台的总数量×100%\n(2)派单准确率=服务台人员首次派单得到解决\n的事件或服务请求总数量/事件或服务请求总\n的数量x1OO%\n(3)录单率=接收用户呼叫并做记录的事件或服\n务请求总数量/服务台接到的所有用户呼叫总\n数量x1OO%\n(4)平均通话时间=用户呼叫持续总时间/事件\n或服务请求总数量",
+    "memory": "无需口诀,直接背"
+  },
+  {
+    "id": 192,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 64,
+    "importance": "尽量背",
+    "question": "服务技术测量的内容",
+    "answer": "(1)识别研发规划\n(2)识别研发咸果\n(3)技术手册及SOP统计\n(4)应急预案实施统计\n(5)监控点和间值统计",
+    "memory": "规程测实控 | 达成率,事件,绩效 | 实体编制"
+  },
+  {
+    "id": 193,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 65,
+    "importance": "尽量背",
+    "question": "服务质量的特性",
+    "answer": "(1)安全性:可用性、究整性、保密性\n(2)可靠性:完备性、连续性、稳定性、有效性、\n可追溯性\n(3)响应性:及时性、互动性\n(4)有形性:可视性、合规性、专业性\n(5)友好性:主动性、灵活性、礼貌性",
+    "memory": "全靠有相好"
+  },
+  {
+    "id": 194,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 66,
+    "importance": "重点背",
+    "question": "服务质量管理的活动",
+    "answer": "(1)服务质量策划\n(2)服务质量检查\n(3)服务质量改进",
+    "memory": "车差动"
+  },
+  {
+    "id": 195,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 67,
+    "importance": "尽量背",
+    "question": "服务质量策划的内容",
+    "answer": "(1)确定服务质量的目标\n(2)确定服务质量管理的活动\n(3)确定服务质量管理相关的职责和权限\n(4)确定时间安排\n(5)确定质量策划文件",
+    "memory": "目标,活动,职责,时间,文件"
+  },
+  {
+    "id": 196,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 68,
+    "importance": "重点背",
+    "question": "常见的质量实施和检查活动",
+    "answer": "(1)进行满意度调查\n(2)运维各项目质量保证工作实施\n(3内审\n(4)管理评审\n(5)日常检查\n(6质量文化培训\n【速记:调查,保证,内审,评审,检查,培\n训",
+    "memory": ""
+  },
+  {
+    "id": 197,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 69,
+    "importance": "尽量背",
+    "question": "四级服务回顾机制",
+    "answer": "(1)针对重大事件、特殊事件的沟通,包括服务\n内容变更、客户投诉等\n(2)项目月度例会,向客户江报当月服务情况,\n包括服务量、SLA达成率,当月重大事件等内\n容\n(3)项目季度回顾,向客户汇报当季项目运营情\n况,包括服务数据分析、SLA达成率、客户满\n意度、服务改进计划等内容\n(4)合作年度回顾,回顾项目的整体实施交付情\n况",
+    "memory": "十月纪念"
+  },
+  {
+    "id": 198,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 70,
+    "importance": "尽量背",
+    "question": "与客户回顾的内容",
+    "answer": "(1)服务合同执行情况\n(2)服务目标达成情况\n(3)服务绩效、成果\n(4)满意度调查\n(5)服务范固、工作量\n(6)客户业务需求的变化\n(7)服务中存在的问题及行动计划\n(8)上一次会议中制订的行动计划的进展汇报",
+    "memory": "牧童满级,午饭问津"
+  },
+  {
+    "id": 199,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 71,
+    "importance": "尽量背",
+    "question": "与团队内部回顾的内容",
+    "answer": "(1)上周期工作计划回顾\n(2)本周期内遇到的特殊或疑难工单\n(3)讨论本周期内未解决的工单\n(4)各小组工作简报\n(5)本周期的问题回顾\n(6)本周期内的工程师KPI总结\n(7)下周期工作计划安排",
+    "memory": "上书未报问公安"
+  },
+  {
+    "id": 200,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 72,
+    "importance": "重点背",
+    "question": "服务改进的主要活动",
+    "answer": "(1)服务改进设计\n(2)服务改进实施\n(3)服务改进验证",
+    "memory": "设计,实施,验证"
+  },
+  {
+    "id": 201,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 73,
+    "importance": "尽量背",
+    "question": "服务改进设计的主要内容",
+    "answer": "(1)定义服务改进目标\n(2)识别服务改进榆入\n第2z页\n(3)制订服务改进计划\n(4)确认服务改进职责",
+    "memory": "标书记者 | 一致,可测,依据"
+  },
+  {
+    "id": 202,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 74,
+    "importance": "尽量背",
+    "question": "服务改进计划的内容",
+    "answer": "(1)文档介绍:包括文档简介、文档目的\n(2)服务改进活动基本信息:包括服务改进活动\n名称、改进活动负责人、改进活动团队成员、\n计划活动起止时间、主要预期成果\n(3)服务改进描述:包括服务改进动机、服务改\n进目标、涉及范图\n(4)服务改进方案:包括总体方案和进度安捧、\n各阶段具体活动、预算和资源安排\n(5)角色和职责:包括角色、职责、活动\n(6)服务改进回顾:包括主要街量标准、改进回\n顾团队、时间安排\n【速记:文档,信息,描述,方案,职责,回\n顾",
+    "memory": ""
+  },
+  {
+    "id": 203,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 75,
+    "importance": "重点背",
+    "question": "服务改进实施中人员要素的改进内 容",
+    "answer": "【2025年论文真题】\n(1)改善人员管理体制\n(2)提高IT人员素质\n(3)调整人员储备比例\n(4)调整人员和岗位结构",
+    "memory": "改善体制,提高素质,调整比例,调整结构"
+  },
+  {
+    "id": 204,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 76,
+    "importance": "重点背",
+    "question": "服务改进实施中资源要素的改进内 容",
+    "answer": "【2025年论文真题]\n(1)保障各类资源对业务的完整覆盖和支撑作用\n(2)持续完善IT工具\n(3)持续优化服务台管理制度\n(4)知识库管理制度改进\n(5)备件库管理制度改进",
+    "memory": "工服自备用"
+  },
+  {
+    "id": 205,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 77,
+    "importance": "重点背",
+    "question": "服务改进实施中技术要素的改进内 容",
+    "answer": "【2025年论文真题】\n(1)技术研发计划重新规划及改进\n(2)技术成果优化改进\n(3)完善技术文档\n(4)改进应急预案\n(5)更新监控指标及闽值",
+    "memory": "心忧党尽职"
+  },
+  {
+    "id": 206,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 78,
+    "importance": "重点背",
+    "question": "服务改进实施中过程要素的改进内 容",
+    "answer": "【2025年论文真题]\n(1)完善现有过程\n(2)建立新的服务管理过程\n(3)调整过程考核指标\n(4)提升对外服务形象\n(5)提供新的服务\n(6)为业务部门提供管理报表",
+    "memory": "完善过程,建立过程,调整指标,提升形象,提供服务,提供报表"
+  },
+  {
+    "id": 207,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 79,
+    "importance": "尽量背",
+    "question": "服务改进验证的主要内容",
+    "answer": "(1)服务改进项目的检查\n(2)提交服务改进报告",
+    "memory": "检查,报告"
+  },
+  {
+    "id": 208,
+    "chapter": "第12章 信息系统服务管理",
+    "chapterIndex": 9,
+    "seq": 80,
+    "importance": "尽量背",
+    "question": "服务改进项目的检查过程",
+    "answer": "(1)系统规划与管理师组织服务交付部门,按服\n务改进计划中所列项目对项目指标完成情况进\n行检查\n(2)对于未达标的项目,组织相关部门进行原因\n分析,制定改进措施\n(3)形成书面统计分析及改进报告,分别提报主\n管领导及监督部门\n(4)服务质量监督部门按照相关规定实施过程考\n核",
+    "memory": "指标检查,原因分析,书面统计,过程考核"
+  },
+  {
+    "id": 209,
+    "chapter": "第13章 人员管理",
+    "chapterIndex": 10,
+    "seq": 1,
+    "importance": "必须背",
+    "question": "人力资源管理的内容",
+    "answer": "(规划\n(2招砖\n(3)维护\n(4)提升\n(5)评价",
+    "memory": "花瓶卫生价"
+  },
+  {
+    "id": 210,
+    "chapter": "第13章 人员管理",
+    "chapterIndex": 10,
+    "seq": 2,
+    "importance": "尽量背",
+    "question": "工作分析的作用",
+    "answer": "(1)招聘和选择员工\n(2)发展和评价员工\n(3)薪酬政策\n(4)组织与岗位设计",
+    "memory": "招聘新岗"
+  },
+  {
+    "id": 211,
+    "chapter": "第13章 人员管理",
+    "chapterIndex": 10,
+    "seq": 3,
+    "importance": "尽量背",
+    "question": "工作分析的阶段",
+    "answer": "(1)明确工作分析范国\n(2)确定工作分析方法\n(3)工作信息收集和分析\n(4)评价工作分析方法",
+    "memory": "犯法售假"
+  },
+  {
+    "id": 212,
+    "chapter": "第13章 人员管理",
+    "chapterIndex": 10,
+    "seq": 4,
+    "importance": "尽量背",
+    "question": "工作分析的核心流程",
+    "answer": "(1)明确工作分析对象\n(2)选择收集工作分析信息的人员\n(3)编制工作说明书\n(4)工作分析的评价",
+    "memory": "像人书架"
+  },
+  {
+    "id": 213,
+    "chapter": "第13章 人员管理",
+    "chapterIndex": 10,
+    "seq": 5,
+    "importance": "尽量背",
+    "question": "岗位设计的主要内容",
+    "answer": "(1)工作内容设计\n(2)工作职责设计\n3)工作关系设计",
+    "memory": "内容,职责,关系"
+  },
+  {
+    "id": 214,
+    "chapter": "第13章 人员管理",
+    "chapterIndex": 10,
+    "seq": 6,
+    "importance": "尽量背",
+    "question": "人力资源需求超过供给的解决方法",
+    "answer": "(1)增加录用的数量\n(2)提高每位员工的生产率或延长他们的工作时\n间",
+    "memory": "增加数量,延长时间"
+  },
+  {
+    "id": 215,
+    "chapter": "第13章 人员管理",
+    "chapterIndex": 10,
+    "seq": 7,
+    "importance": "尽量背",
+    "question": "人力资源供给超过需求的解决方法",
+    "answer": "(1)减少加班数量或工作时间\n(2)鼓励员工提前退休\n(3)减少新进员工的数量\n(4)让组织的供货商等上游合作伙件以比较低廉\n的费率使用自己闲置的人力资源和生产设备\n(5)辞退",
+    "memory": "减少时间,鼓励退休,减少数量,低廉资率,辞退"
+  },
+  {
+    "id": 216,
+    "chapter": "第13章 人员管理",
+    "chapterIndex": 10,
+    "seq": 8,
+    "importance": "尽量背",
+    "question": "人力资源计划的组成",
+    "answer": "(1)供给报表\n(2)需求报表\n(3)人力报表",
+    "memory": "供求人"
+  },
+  {
+    "id": 217,
+    "chapter": "第13章 人员管理",
+    "chapterIndex": 10,
+    "seq": 9,
+    "importance": "尽量背",
+    "question": "人力资源计划评价的比较项",
+    "answer": "(1)实际的人员招聘数量与预测的人员需求量\n(2)工作效率的实际水平与预测水平\n(3)实际的和预测的人员流动率\n(4)实际执行的行动方案与计划的行动方案\n(5)实施计划的行动方案的实际结果与预期结果\n(6)人力费用的实际成本与人力货用预算\n(7)行动方案的实际成本与行动方案的预算\n(8)行动方案的成本与收益",
+    "memory": "招聘数量,工作效率,流动率,执行的方案,实施结果,人力费用,方案的成本,方案的收益 | 寄信情人找"
+  },
+  {
+    "id": 218,
+    "chapter": "第13章 人员管理",
+    "chapterIndex": 10,
+    "seq": 10,
+    "importance": "尽量背",
+    "question": "招聘计划的内容",
+    "answer": "(1)招聘的岗位、人员需求量、每个岗位的具体\n要求\n(2)招聘信息发布的时间、方式、渠道与范围\n(3)招聘对象的来源与范围\n(4)招聘方法\n(5)招聘测试的实施部门\n(6招聘预算\n(7)招聘结来时间与新员工到位时间",
+    "memory": "岗位,时间,来源,方法,实施,预算,结束"
+  },
+  {
+    "id": 219,
+    "chapter": "第13章 人员管理",
+    "chapterIndex": 10,
+    "seq": 11,
+    "importance": "尽量背",
+    "question": "招聘面试的程序",
+    "answer": "(1)面试前的准备\n(2)实施面试\n(3)评估面试结果",
+    "memory": "准事故"
+  },
+  {
+    "id": 220,
+    "chapter": "第13章 人员管理",
+    "chapterIndex": 10,
+    "seq": 12,
+    "importance": "尽量背",
+    "question": "招聘效果的评估方面",
+    "answer": "(1)招聘周期\n(2)用人部门满意度\n(3)招聘成功率\n(4)招聘达成率\n(5)招聘成本\n(6)试用期离职率\nZ)人才库建立\n(8)新员工满意度\n)外部梁道依植性",
+    "memory": "七簿功达本,试才新渠道"
+  },
+  {
+    "id": 221,
+    "chapter": "第13章 人员管理",
+    "chapterIndex": 10,
+    "seq": 13,
+    "importance": "尽量背",
+    "question": "员工培训的基本步骤",
+    "answer": "(1)评估组织开展员工培训的需求\n(2)设定员工培训的目标\n(3)设计培训项目\n(4)培训的实施和评估",
+    "memory": "评估需求,设定目标,设计项目,实施和评估"
+  },
+  {
+    "id": 222,
+    "chapter": "第13章 人员管理",
+    "chapterIndex": 10,
+    "seq": 14,
+    "importance": "尽量背",
+    "question": "绩效管理的环节",
+    "answer": "(1)绩效计划\n(2)绩效实施与监控\n(3)绩效考核\n(4)绩效反馈面谈\n第3o页",
+    "memory": "技师烤面"
+  },
+  {
+    "id": 223,
+    "chapter": "第13章 人员管理",
+    "chapterIndex": 10,
+    "seq": 15,
+    "importance": "尽量背",
+    "question": "绩效改进过程的步骤",
+    "answer": "(1)分析员工的绩效考核结果,找出员工绩效中\n存在的问题\n(2)针对存在的问题,制定合理的绩效改进方案,\n并确保能够有效实施,如个性化的培训等\n(3)实施已制定的绩效改进方案,尽可能为员工\n的绩效改进提供知识、技能等方面的帮助",
+    "memory": "分析结果,制定方案,实施方案"
+  },
+  {
+    "id": 224,
+    "chapter": "第14章 规范与过程管理",
+    "chapterIndex": 11,
+    "seq": 1,
+    "importance": "尽量背",
+    "question": "基于岗位职责的流程规划工作路径",
+    "answer": "(1)流程管理部门先确定每个部门的代表性岗位\n(2)流程管理部门与每个代表性岗位进行工作访\n谈\n(3)分解出主要工作并评价其重要度\n(4)流程管理部门梳理出工作中包含的流程及其\n关键控制要点\n(5)与各部门负责人访谈,补充和完善访谈结果\n(6)汇总各部门的流程信息,完成流程清单和流\n程框架等",
+    "memory": "确定岗位,工作访谈,分解工作,梳理要点,完善结果,汇总信息"
+  },
+  {
+    "id": 225,
+    "chapter": "第14章 规范与过程管理",
+    "chapterIndex": 11,
+    "seq": 2,
+    "importance": "尽量背",
+    "question": "基于岗位职责的流程规划的优点",
+    "answer": "(1)工作分析细致透彻,不容易遗漏\n(2)整个过程中流程管理部门起主导作用,对被\n访谈人的流程管理方面的专业知识、技能和经\n脸要求不高\n(3)各级流程干系人充分参与,工作成果容易被\n接受,流程规划成果的应用较容易推进",
+    "memory": "不易遣漏,要求不高,容易推进"
+  },
+  {
+    "id": 226,
+    "chapter": "第14章 规范与过程管理",
+    "chapterIndex": 11,
+    "seq": 3,
+    "importance": "尽量背",
+    "question": "基于岗位职责的流程规划的缺点",
+    "answer": "(1)工作量比较大\n(2)工作质量容易受访谈人的工作经验及描述工\n作能力影响",
+    "memory": "工作量大,质量受影响"
+  },
+  {
+    "id": 227,
+    "chapter": "第14章 规范与过程管理",
+    "chapterIndex": 11,
+    "seq": 4,
+    "importance": "尽量背",
+    "question": "基于业务模型的流程规划工作路径",
+    "answer": "(1)流程管理部门根据组织业务绘制业务模式简\n易模型\n(2)流程管理部门进行模型分解\n(3)流程管理部门与流程干系人就模型与现有的\n流程进行关联对接\n(4)无法对接的部门,由流程管理部门与代表岗\n位人员进行工作访谈\n(5)完成流程清单和流程总图",
+    "memory": "绘制模型,模型分解,关联对接,工作访谈,完成总图"
+  },
+  {
+    "id": 228,
+    "chapter": "第14章 规范与过程管理",
+    "chapterIndex": 11,
+    "seq": 5,
+    "importance": "尽量背",
+    "question": "基于业务模型的流程规划的优点",
+    "answer": "(1)工作量相对比较小\n(2)流程管理部门对整个工作控制力度大,工作\n进度和风险易于控制",
+    "memory": "工作量小,控制力度大"
+  },
+  {
+    "id": 229,
+    "chapter": "第14章 规范与过程管理",
+    "chapterIndex": 11,
+    "seq": 6,
+    "importance": "尽量背",
+    "question": "基于业务模型的流程规划的缺点",
+    "answer": "(1)因为没有对工作进行详细的分析,工作容易\n出现造漏\n(2)参与人员的流程规划专业能力要求较高\n(3)由于各级流程干系人未充分参与,工作成果\n可能不被认可",
+    "memory": "容易疏漏,能力要求高,不被认可 | 理解是前提,做好推广,流程培训,找对负责人,审计及监控,固化到系统,固化到制度,文化宣导"
+  },
+  {
+    "id": 230,
+    "chapter": "第14章 规范与过程管理",
+    "chapterIndex": 11,
+    "seq": 7,
+    "importance": "尽量背",
+    "question": "流程稀查的基本实施步骤",
+    "answer": "(1)理解流程的目的、目标及管理原则\n(2)确定流程稽查的关键点\n(3)确定稻查方法\n(4)设计稽查线路与实施计划\n(5)开展流程稽查\n(6提交流程稽查报告\n(7)跟进流程稻查问题整改",
+    "memory": "理解目的,确定关键点,确定方法,设计线路,开展稽查,提交报告,问题整改"
+  },
+  {
+    "id": 231,
+    "chapter": "第14章 规范与过程管理",
+    "chapterIndex": 11,
+    "seq": 8,
+    "importance": "尽量背",
+    "question": "平衡计分卡的维度",
+    "answer": "(1)财务\n(2客户\n(3流程\n(学习",
+    "memory": "财可留学"
+  },
+  {
+    "id": 232,
+    "chapter": "第14章 规范与过程管理",
+    "chapterIndex": 11,
+    "seq": 9,
+    "importance": "尽量背",
+    "question": "流程绩效评估结果分析的内容",
+    "answer": "(1)与流程绩效目标对比分析\n(2)在组织内部做横向比较\n(3)与同行业的主要竞争对手进行流程绩效对比\n分析\n(4)对流程绩效评估结果的稳定性进行分析\n【速记:目标分析,内部比较,对手分析,稳\n定性分析",
+    "memory": ""
+  },
+  {
+    "id": 233,
+    "chapter": "第14章 规范与过程管理",
+    "chapterIndex": 11,
+    "seq": 10,
+    "importance": "尽量背",
+    "question": "流程审计的流程",
+    "answer": "(1)制订计划\n(2)确定审计范团\n(3)流程初步调研\n(4)编制检查表\n(5)制订审计实施计划\n(6)召开首次会议\nZ)现场审计\n(8)补充审计\n()编制审计报告\n(1O召开木次会议\n(11)改进追踪",
+    "memory": "计划,范围,流程,检查表,实施计划,首次会议,现场审计,补充审计,编制报告,末次会议,改进追踪"
+  },
+  {
+    "id": 234,
+    "chapter": "第14章 规范与过程管理",
+    "chapterIndex": 11,
+    "seq": 11,
+    "importance": "尽量背",
+    "question": "流程检查结果的应用",
+    "answer": "(1)流程优化\n(2)绩效考核\n(3)过程拉制\n(4)纠正措施\n(5)战略调整",
+    "memory": "粘锅就留级"
+  },
+  {
+    "id": 235,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 1,
+    "importance": "尽量背",
+    "question": "技术研发的范围",
+    "answer": "(1)与系统运行相关的技术研发\n(2)技术规范的研发\n(3)发现信息系统中存在问题的技术和解决问题\n相关技术的研发\n(4)运行维护工具研发\n(5)IT服务产品研发",
+    "memory": "系规发工服"
+  },
+  {
+    "id": 236,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 2,
+    "importance": "尽量背",
+    "question": "技术研发管理的主要对象",
+    "answer": "(1)研发团队\n(2)研发过程\n(3)研发成本\n(4)研发项目\n(5)研发绩效\n(6研发风险",
+    "memory": "团过本想痰风"
+  },
+  {
+    "id": 237,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 3,
+    "importance": "尽量背",
+    "question": "技术研发的管理过程",
+    "answer": "(1)规划过程\n(2)实施过程\n(3)监控过程\n(4应用过程",
+    "memory": "鬼市渐隐"
+  },
+  {
+    "id": 238,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 4,
+    "importance": "必须背",
+    "question": "技术研发管理的要点",
+    "answer": "(1)服务产品研发管理\n(2)IT服务规范研发管理\n(3)服务工具研发管理\n(4)发现问题的技术和解决问题的技术研发管理\n(5)新技术研究管理",
+    "memory": "龟公品新题"
+  },
+  {
+    "id": 239,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 5,
+    "importance": "尽量背",
+    "question": "服务产品研发管理的主要内容",
+    "answer": "(1)服务产品研发的定位\n(2)服务产品研发队伍\n(3)服务产品的研发成果",
+    "memory": "定位,队伍,成果"
+  },
+  {
+    "id": 240,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 6,
+    "importance": "尽量背",
+    "question": "IT服务规范研发管理的内容",
+    "answer": "(1)IT服务规范的研发定位\n(2)IT服务规范的研发队伍\n(3)IT服务规范的研发过程\n(4)IT服务规范的研发环境\n(5)IT服务规范研发的产出物",
+    "memory": "定位,队伍,过程,环境,产出物"
+  },
+  {
+    "id": 241,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 7,
+    "importance": "尽量背",
+    "question": "服务工具研发管理的内容",
+    "answer": "(1)服务工具研发的定位\n(2)服务工具的研发队伍\n(3)服务工具的研发过程\n(4)服务工具研发环境\n(5)服务工具研发的产出物",
+    "memory": "定位,队伍,过程,环境,产出物"
+  },
+  {
+    "id": 242,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 8,
+    "importance": "尽量背",
+    "question": "发现问题的技术和解决问题的技术研 发管理的内容",
+    "answer": "(1)发现问题和解决问题相关技术研发的定位\n(2)发现问题和解决问题相关技术的研发队伍\n(3)发现问题和解决问题相关技术的研发过程\n(4)发现问题和解决问题相关技术的研发环境\n(5)发现问题和解决问题相关技术研发的产出物",
+    "memory": "定位,队伍,过程,环境,产出物"
+  },
+  {
+    "id": 243,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 9,
+    "importance": "尽量背",
+    "question": "新技术研究管理的内容",
+    "answer": "(1)新技术研究的定位\n(2)新技术的研究队伍\n(3)新技术的研究过程\n(4)新技术的研究环境\n(5)新技术研究的产出物",
+    "memory": "定位,队伍,过程,环境,产出物"
+  },
+  {
+    "id": 244,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 10,
+    "importance": "重点背",
+    "question": "技术研发应用的管理要点",
+    "answer": "(1)技术风险与机遇\n(2)判断与选择\n(3)技术脸证\n(4)技术决策\n(5)技术应用\n(6技术实现跟踪管理",
+    "memory": "选用正宗册封"
+  },
+  {
+    "id": 245,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 11,
+    "importance": "必须背",
+    "question": "技术研发应用的主要应用",
+    "answer": "(1)知识转移\n(2)应急响应预案的制定与演练\n(3)SOP标准操作规范\n(4)技术手册发布\n(5)搭建测试环境\n(6)对技术成果进行培训与知识转移\n(7)对技术成果的内容进行演练或推演\n(8)对技术成果进行优化改进",
+    "memory": "十级抄手,试训推进"
+  },
+  {
+    "id": 246,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 12,
+    "importance": "尽量背",
+    "question": "知识转移的内容",
+    "answer": "(1)历史运维资料\n(2)基础架构资料\n(3)应用系统资料\n(4)业务资料",
+    "memory": "急用野史"
+  },
+  {
+    "id": 247,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 13,
+    "importance": "尽量背",
+    "question": "应急预案与演练的情形",
+    "answer": "(1)自然灾害引起的对TT系统的灾难性破坏\n(2)网络通信设备、通信线路故障导致IT系统的\n重大故障\n(3)电源电路以及机房等基础设施故障导致IT\n系统的重大故障\n(4)IT系统数据库、系统和存储、中间件故障导\n致的重大系统性故障\n(5)IT系统发生网络攻击破坏、计算机病毒传播\n或被利用从事违法犯罪活动等引发的重大安全\n突发事件\n(6)应用系统发生重大故障\n(7)组织认为应采取应急机制的其他IT系统重\n大突发事件",
+    "memory": "灾难性破坏,网络重大故障,设施重大故障,重大系统性故障,重大安全突发事件,应用重大故障,其他重大突发事件"
+  },
+  {
+    "id": 248,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 14,
+    "importance": "尽量背",
+    "question": "应急演练的原则",
+    "answer": "(1)结合实际、合理定位\n(2)着眼实战、讲求实效\n(3)精心组织、确保安全\n(4)统筹规划、厉行节约",
+    "memory": "无需口诀,直接背"
+  },
+  {
+    "id": 249,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 15,
+    "importance": "尽量背",
+    "question": "SOP的作用",
+    "answer": "(1)将企业积累下来的技术和经验记录在标准文\n件中,以免因技术人员的流动而使技术流失\n(2)使操作人员经过短期培训,快速掌握较为先\n进合理的操作技术\n(3)树立良好的服务形象,取得客户信植与满意\n(4)SOP是贯彻标准化作业的具体体现,实现服\n务管理规范化、服务流程条理化、标准化、操\n作的形象化、简单化\n(5)SOP是系统规划与管理师最基本、最有效的\n技术管理手段",
+    "memory": "技术和经验记录,快速掌握技术,树立良好形象,规范化、条理化、标准化、技术管理手段"
+  },
+  {
+    "id": 250,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 16,
+    "importance": "尽量背",
+    "question": "SOP的编与原则",
+    "answer": "(1)在人力、财力、物力等资源允许的范围内可\n以做到\n(2)IT服务人员都能看懂,且每个人的理解都相\n同\n(3)效率最高和成本最低,并识别出关键风险点\n(4)SOP正式发布前要经过测试与评价环节\n(5)可以根据业务与技水发展需求,实现快速选\n代",
+    "memory": "范围,理解相同,关键风险点,测试与评价,快速选代"
+  },
+  {
+    "id": 251,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 17,
+    "importance": "尽量背",
+    "question": "技术于册发布的流程",
+    "answer": "(1审核\n(2)存档\n(3发放",
+    "memory": "审存发"
+  },
+  {
+    "id": 252,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 18,
+    "importance": "尽量背",
+    "question": "对技术成果进行培训与知识转移的具 体内容",
+    "answer": "(1)知识性研发成果培训\n(2)工具类研发成果培训\n(3)应急预案与解决方案手册的知识转移",
+    "memory": "知识培训,工具培训,手册转移"
+  },
+  {
+    "id": 253,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 19,
+    "importance": "尽量背",
+    "question": "对技术成果的内容进行演练或推演的 具体内容",
+    "answer": "(1)演练。定期对应急预案、灾备方案进行仿真\n演习,必要时需要所有相关方参加,并投入充\n足的资源\n(2)推演。通过沙盘或模拟的方式,对可能发生\n的情况进行研讨。根据多方的圆桌会议,最终\n对技术研究成果给予改进建议与评价",
+    "memory": "演练方案,推演沙盘"
+  },
+  {
+    "id": 254,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 20,
+    "importance": "尽量背",
+    "question": "组织知识产权管理的指导原则",
+    "answer": "(1)战略导向\n(2)领导重视\n(3)全员参与\n(4)全程管理",
+    "memory": "占领成员"
+  },
+  {
+    "id": 255,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 21,
+    "importance": "必须背",
+    "question": "知识产权管理的主要过程",
+    "answer": "(1)知识产权获取\n(2)知识产权的维护\n(3)知识产权运用\n(4)知识产权保护\n(5)知识产权合规管理",
+    "memory": "货团用护理"
+  },
+  {
+    "id": 256,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 22,
+    "importance": "尽量背",
+    "question": "知识产权获取的措施",
+    "answer": "(1)根据知识产权目标,制订不同类型知识产权\n的获取计划,明确获取的方式或途径\n(2)建立必要的审核机制或工作流程\n(3)确保专利质量得到管控\n(4)适时办理作品登记,明确职务作品、委托作\n品、合作作品等著作权及与著作权有关的权利\n的权属,保留作品创作过程的记录,保障作品\n作者的署名权\n(5)通过进选、密级划分等方式确定商业秘密的\n范困、保密事项等,应明确商业秘密的接触范\n围、流转要求和存证方式",
+    "memory": "制订计划,建立机制,质量管控,作品登记,保密事项"
+  },
+  {
+    "id": 257,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 23,
+    "importance": "尽量背",
+    "question": "知识产权维护的注意事项",
+    "answer": ")\n(1)建立知识产权分类管理档案,进行日常维护\n(2)知识产权权属变更与放弃\n(3)进行知识产权相关会计信息披露\n(4)建立知识产权会计核算档案,有条件的组织\n定期对知识产权的成本和知识产权的产出效益\n进行核算\n(5)对涉及知识产权的产品和/或服务的资料加\n以保管,包括宣传、广告、促销、包装、说明\n书等\n(6)对知识产权进行分级管理\n(7)保留有关知识产权维护的成丈信息,并实施\n有效的管理",
+    "memory": "建立档案,权属变更,信息批露,核算档案,资料保管,分级管理,保留信息"
+  },
+  {
+    "id": 258,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 24,
+    "importance": "尽量背",
+    "question": "知识产权的运用",
+    "answer": "(1)实施和使用\n(2)许可和转让\n(3投融资\n(4)企业重组\n(5)标准化",
+    "memory": "虚荣士气表 | 降低风险,提出预案,采取措施,建立要求,保密审查,风险分级 | 自力救济、行政和司法救济,协商、诉讼、仲裁、调解"
+  },
+  {
+    "id": 259,
+    "chapter": "第15章 技术与研发管理",
+    "chapterIndex": 12,
+    "seq": 25,
+    "importance": "尽量背",
+    "question": "知识产权评价的内容",
+    "answer": "(1)知识产权价值实现的符合性\n(2)知识产权合规管理体系的绩效和有效性\n(3)策划是否得到有效实施\n(4)知识产权合规的监测结果\n(5)应对风险和机遇所采取措施的有效性\n(6)外部供方的绩效\n(7)知识产权合规管理体系改进的需求",
+    "memory": "价值实现的符合性,绩效和有效性,有效实施,监测结果,措施的有效性,供方的绩效,改进的需求"
+  },
+  {
+    "id": 260,
+    "chapter": "第16章 资源与工具管理",
+    "chapterIndex": 13,
+    "seq": 1,
+    "importance": "尽量背",
+    "question": "配置管理工具的主要功能",
+    "answer": "(1)项目管理\n(2)版本管理和基线控制\n(3)增强的版本拉制\n(4)流程控制和变更管理\n(5)资源维护\n(6过程自动化\n(7)管理项目的整个生命周期\n(8)与主流开发环境的集成",
+    "memory": "像极留班,源自周集"
+  },
+  {
+    "id": 261,
+    "chapter": "第16章 资源与工具管理",
+    "chapterIndex": 13,
+    "seq": 2,
+    "importance": "尽量背",
+    "question": "软件自动化测试的阶段",
+    "answer": "(1)自动化测试计划\n(2)自动化测试设计\n(3)自动化测试实施\n(4)自动化测试执行",
+    "memory": "计划,设计,实施,执行"
+  },
+  {
+    "id": 262,
+    "chapter": "第16章 资源与工具管理",
+    "chapterIndex": 13,
+    "seq": 3,
+    "importance": "尽量背",
+    "question": "测试管理工具的主要功能",
+    "answer": "(1)测试计划管理\n(2)测试用例管理\n(3)测试任务执行\n(4)缺陷记录跟踪\n(5)报告和分析\n(6团队协作\n(7)集成其他工具\n【速记:计划,用例,任务,缺陷,报告,团\n队,集成",
+    "memory": ""
+  },
+  {
+    "id": 263,
+    "chapter": "第16章 资源与工具管理",
+    "chapterIndex": 13,
+    "seq": 4,
+    "importance": "尽量背",
+    "question": "研发测试环境搭建和维护的原则",
+    "answer": "(1)可重现性\n(2)可协作性\n(3)与生产环境相似性\n(4)自动化环境管理\n(5)测试覆盖单\n(6灵活性\n(7)环境隔离性\n(8)可维护性",
+    "memory": "重谢生动伶俐虎盖"
+  },
+  {
+    "id": 264,
+    "chapter": "第16章 资源与工具管理",
+    "chapterIndex": 13,
+    "seq": 5,
+    "importance": "尽量背",
+    "question": "监控工具的种类",
+    "answer": "(1)IT基础设施监控\n(2)性能监控\n(3)业务运营监控",
+    "memory": "基础,性能,运营"
+  },
+  {
+    "id": 265,
+    "chapter": "第16章 资源与工具管理",
+    "chapterIndex": 13,
+    "seq": 6,
+    "importance": "尽量背",
+    "question": "备品备件管理的常见功能",
+    "answer": "(1)库存信息管理\n(2)备件维保服务生命周期管理\n(3)出入库审批流程\n(4)备件查询与追踪",
+    "memory": "信命审查"
+  },
+  {
+    "id": 266,
+    "chapter": "第16章 资源与工具管理",
+    "chapterIndex": 13,
+    "seq": 7,
+    "importance": "尽量背",
+    "question": "选择项目管理工具的考虑因素",
+    "answer": "(1)团队规模\n(2)团队的工作方式\n(3)业务需求\n(4)自定义和可扩展性\n(5)易用性\n(6)安全性\nZ成本",
+    "memory": "龟公兀自用全本"
+  },
+  {
+    "id": 267,
+    "chapter": "第17章 信息系统项目管理",
+    "chapterIndex": 14,
+    "seq": 1,
+    "importance": "尽量背",
+    "question": "开发生命周期的类型",
+    "answer": "(1)预测型(计划驱动型)\n(2)选代型\n(3)增量型\n(4)适应型(敏捷型)\n(5)混合型\n第3z页",
+    "memory": "玉带真适合"
+  },
+  {
+    "id": 268,
+    "chapter": "第17章 信息系统项目管理",
+    "chapterIndex": 14,
+    "seq": 2,
+    "importance": "尽量背",
+    "question": "项目管理的过程组",
+    "answer": "(1)启动过程组\n(2)规划过程组\n(3)执行过程组\n(4)监控过程组\n(5)收尾过程组",
+    "memory": "无需口诀,直接背"
+  },
+  {
+    "id": 269,
+    "chapter": "第18章 智慧城市发展规划",
+    "chapterIndex": 15,
+    "seq": 1,
+    "importance": "尽量背",
+    "question": "智慧城市的发展关注焦点",
+    "answer": "(1)域市治理\n(2)患民服务\n(3)生态宜居\n(4)产业发展\n(5)区域协同",
+    "memory": "市民生产区"
+  },
+  {
+    "id": 270,
+    "chapter": "第18章 智慧城市发展规划",
+    "chapterIndex": 15,
+    "seq": 2,
+    "importance": "尽量背",
+    "question": "智慧城市的发展规划要点",
+    "answer": "(1)承接城市战略\n(2)确立规划原则\n(3)明确目标愿录\n(4)业务与技术融合规划\n(5)数字基础设施规划\n(6)组织与保障体系规划",
+    "memory": "战则机警饱和"
+  },
+  {
+    "id": 271,
+    "chapter": "第19章 智慧园区发展规划",
+    "chapterIndex": 16,
+    "seq": 1,
+    "importance": "尽量背",
+    "question": "智慧园区的发展关注焦点",
+    "answer": "(1)招引建设\n(2)经济监测\n(3)园区运行\n(4公共安金\n(5)产战融合\n(6绿色园区\n(7)关键评价指标",
+    "memory": "京建和平率公园"
+  },
+  {
+    "id": 272,
+    "chapter": "第19章 智慧园区发展规划",
+    "chapterIndex": 16,
+    "seq": 2,
+    "importance": "尽量背",
+    "question": "智慧园区的发展规划要点",
+    "answer": "(1)数智化转型提升\n(2)建设发展可持续\n(3)技术与制度创新\n(4)运维与运营体系",
+    "memory": "升序新运"
+  },
+  {
+    "id": 273,
+    "chapter": "第20章 数字乡村发展规划",
+    "chapterIndex": 17,
+    "seq": 1,
+    "importance": "尽量背",
+    "question": "数字乡村的发展关注焦点",
+    "answer": "(1)数宇经济\n(2)数字服务\n(3)数字治理\n(4)数字生态\n(5)文化资源数宇化",
+    "memory": "符文生理经"
+  },
+  {
+    "id": 274,
+    "chapter": "第20章 数字乡村发展规划",
+    "chapterIndex": 17,
+    "seq": 2,
+    "importance": "尽量背",
+    "question": "数字乡村的发展规划要点",
+    "answer": "(1)加强乡村数字基础建设\n(2)推动数字治理体系建设\n(3)加快城乡教育一体化建设\n(4)坚持数字经济发展为导向\n(5)关键技术与数字乡村应用的深度融合",
+    "memory": "鸡精一合理"
+  },
+  {
+    "id": 275,
+    "chapter": "第21章 企业数字化转型发展",
+    "chapterIndex": 18,
+    "seq": 1,
+    "importance": "尽量背",
+    "question": "企业数字化转型的关注焦点",
+    "answer": "(1)客户中心\n(2)数智赋能\n(3)敏捷组织\n(4)新型文化",
+    "memory": "知客文组"
+  },
+  {
+    "id": 276,
+    "chapter": "第21章 企业数字化转型发展",
+    "chapterIndex": 18,
+    "seq": 2,
+    "importance": "尽量背",
+    "question": "企业数字化转型的发展规划要点",
+    "answer": "(1)管垃规划活动\n(2)定义数字化蓝图\n(3)明确数字化发展需求\n(4)制定解决方案与路径计划\n(5)确保保障措施有效性\n(6规划建设数字人才",
+    "memory": "管控活动,定义蓝图,明确需求,制定计划,保障有效性,规划人才"
+  },
+  {
+    "id": 277,
+    "chapter": "第22章 智能制造发展规划",
+    "chapterIndex": 19,
+    "seq": 1,
+    "importance": "尽量背",
+    "question": "智能制造的发展关注焦点",
+    "answer": "(1)智能制造人才培养\n(2)数字化研发设计\n(3)生产过程智能化\n(4)设备管理智能化\n(5)智能物流与仓储配送\n(6智悲安金管理\n(7)智慧环保管理\n(8)智慧能源管理",
+    "memory": "数倍人生,无能保全"
+  },
+  {
+    "id": 278,
+    "chapter": "第22章 智能制造发展规划",
+    "chapterIndex": 19,
+    "seq": 2,
+    "importance": "尽量背",
+    "question": "智能制造规划活动的要点",
+    "answer": "(1)诊断评估\n(2)均街部署\n(3)突破重点\n(4)人才保障",
+    "memory": "不点真人"
+  },
+  {
+    "id": 279,
+    "chapter": "第22章 智能制造发展规划",
+    "chapterIndex": 19,
+    "seq": 3,
+    "importance": "尽量背",
+    "question": "智能制造规划管理的要点",
+    "answer": "(1)多元参与\n(2)知识传递\n(3)目标控制\n(4)实践借鉴",
+    "memory": "多地标间"
+  },
+  {
+    "id": 280,
+    "chapter": "第23章 新型消费系统规划",
+    "chapterIndex": 20,
+    "seq": 1,
+    "importance": "尽量背",
+    "question": "新型消费系统的发展关注焦点",
+    "answer": "(1)新零售业态\n(2)“互联网+”服务\n(3)共亭型消费\n(4)兴趣消费",
+    "memory": "新户共消"
+  },
+  {
+    "id": 281,
+    "chapter": "第23章 新型消费系统规划",
+    "chapterIndex": 20,
+    "seq": 2,
+    "importance": "尽量背",
+    "question": "新型消费系统的规划要点",
+    "answer": "(1)需求分析\n(2)用户体验\n3)精准营铕\n(4)效益分析\n(5)关健要素",
+    "memory": "需用营铕书"
+  },
+  {
+    "id": 282,
+    "chapter": "第23章 新型消费系统规划",
+    "chapterIndex": 20,
+    "seq": 3,
+    "importance": "尽量背",
+    "question": "新型消费系统规划成功的关键要素",
+    "answer": "(1)获客导流\n(2)促活镇客\n(3)变现留客\n(4)精准运营",
+    "memory": "获客,锁客,留客,运营"
+  }
+];
+
+// ==================== REVIEW ALGORITHM (SM-2 VARIANT) ====================
+
+function createRecord() {
+  return {
+    interval: 0,
+    easeFactor: 2.5,
+    nextReview: null,
+    reviewCount: 0,
+    status: 'new',
+    lastScore: null,
+  };
+}
+
+function updateRecord(record, score) {
+  // score: 0=忘记, 1=模糊-, 2=模糊+, 3=记住, 4=记住+, 5=牢记
+  record.lastScore = score;
+
+  if (score < 3) {
+    // Forgot / vague
+    if (record.interval < 1) {
+      // Learning phase: 1min -> 10min -> 1hour -> 1day
+      const mins = record.interval === 0 ? 1 : record.interval === 0.0007 ? 10 : record.interval === 0.007 ? 60 : 1440;
+      record.interval = mins;
+    } else {
+      record.interval = 1; // Reset to 1 day
+    }
+    record.easeFactor = Math.max(1.3, record.easeFactor - 0.2);
+    record.status = 'learning';
+  } else {
+    // Remembered
+    if (record.reviewCount === 0) {
+      record.interval = 1; // 1 day
+    } else if (record.reviewCount === 1) {
+      record.interval = 3; // 3 days
+    } else {
+      record.interval = Math.round(record.interval * record.easeFactor);
+    }
+    // Ease factor adjustment
+    record.easeFactor = Math.max(1.3, record.easeFactor + (0.1 - (5 - score) * 0.08));
+    record.reviewCount++;
+    record.status = record.interval >= 21 ? 'mastered' : 'review';
+  }
+
+  // Set next review time
+  const now = Date.now();
+  if (record.interval < 1) {
+    // In minutes
+    record.nextReview = now + record.interval * 60 * 1000;
+  } else {
+    record.nextReview = now + record.interval * 24 * 60 * 60 * 1000;
+  }
+}
+
+function initRecords() {
+  const records = {};
+  QUESTIONS.forEach(q => {
+    records[q.id] = createRecord();
+  });
+  return records;
+}
+
+// ==================== STATE ====================
+
+let state = {
+  mode: 'study',           // 'study' | 'quiz'
+  chapter: 'all',           // 'all' | chapterName
+  order: 'sequence',        // 'sequence' | 'random'
+  showMemory: true,
+  newLimit: 10,
+  currentIndex: 0,
+  sessionStats: { reviewed: 0, correct: 0, wrong: 0 },
+  todayStats: { reviewed: 0, correct: 0, wrong: 0, newLearned: 0 },
+};
+
+let records = {};
+let filteredQuestions = [];
+let answerOpen = false;
+
+// ==================== STORAGE ====================
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('hwr_state');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      // Deep merge to handle new fields
+      state = { ...state, ...parsed };
+    }
+    const savedRecords = localStorage.getItem('hwr_records');
+    if (savedRecords) {
+      records = JSON.parse(savedRecords);
+      // Ensure all questions have records
+      QUESTIONS.forEach(q => {
+        if (!records[q.id]) records[q.id] = createRecord();
+      });
+    } else {
+      records = initRecords();
+    }
+    const savedToday = localStorage.getItem('hwr_today');
+    if (savedToday) {
+      const todayData = JSON.parse(savedToday);
+      const today = new Date().toDateString();
+      if (todayData.date === today) {
+        state.todayStats = todayData.stats;
+      }
+    }
+  } catch (e) {
+    records = initRecords();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('hwr_state', JSON.stringify(state));
+    localStorage.setItem('hwr_records', JSON.stringify(records));
+    localStorage.setItem('hwr_today', JSON.stringify({
+      date: new Date().toDateString(),
+      stats: state.todayStats,
+    }));
+  } catch (e) {
+    console.warn('Storage save failed', e);
+  }
+}
+
+// ==================== DATA FILTERING ====================
+
+function getFilteredQuestions() {
+  let qs = QUESTIONS;
+
+  if (state.chapter !== 'all') {
+    qs = qs.filter(q => q.chapter === state.chapter);
+  }
+
+  if (state.order === 'random') {
+    qs = [...qs].sort(() => Math.random() - 0.5);
+  }
+
+  return qs;
+}
+
+function buildQueue() {
+  const now = Date.now();
+  const newLimit = state.newLimit;
+
+  // Priority 1: Due questions (by nextReview)
+  const due = filteredQuestions.filter(q => {
+    const r = records[q.id];
+    return r.nextReview && r.nextReview <= now;
+  }).sort((a, b) => records[a.id].nextReview - records[b.id].nextReview);
+
+  // Priority 2: New questions (limited)
+  const newCount = filteredQuestions.filter(q => records[q.id].status === 'new').length;
+  const toLearnCount = state.todayStats.newLearned;
+  const canLearnNew = toLearnCount < newLimit;
+
+  const newQs = canLearnNew
+    ? filteredQuestions.filter(q => records[q.id].status === 'new')
+        .slice(0, Math.min(newCount, newLimit - toLearnCount))
+    : [];
+
+  // Priority 3: Learning questions
+  const learning = filteredQuestions.filter(q => {
+    const r = records[q.id];
+    return r.status === 'learning' && (!r.nextReview || r.nextReview > now);
+  });
+
+  // Combine: due + new + learning (no repeats)
+  const seen = new Set([...due, ...newQs, ...learning].map(q => q.id));
+  const rest = filteredQuestions.filter(q => !seen.has(q.id));
+  return [...due, ...newQs, ...learning, ...rest];
+}
+
+// ==================== UI RENDERING ====================
+
+function renderChapterList() {
+  const chapters = [...new Set(QUESTIONS.map(q => q.chapter))];
+  const list = document.getElementById('chapterList');
+  list.innerHTML = '';
+
+  // Count per chapter
+  const counts = {};
+  QUESTIONS.forEach(q => {
+    counts[q.chapter] = (counts[q.chapter] || 0) + 1;
+  });
+
+  // All
+  const allLi = document.createElement('li');
+  allLi.innerHTML = `<span>全部章节</span><span class="count">${QUESTIONS.length}</span>`;
+  allLi.className = state.chapter === 'all' ? 'active' : '';
+  allLi.onclick = () => { setChapter('all'); };
+  list.appendChild(allLi);
+
+  chapters.forEach(name => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span>${name}</span><span class="count">${counts[name]}</span>`;
+    li.className = state.chapter === name ? 'active' : '';
+    li.onclick = () => { setChapter(name); };
+    list.appendChild(li);
+  });
+
+  // Chapter select (header)
+  const select = document.getElementById('chapterSelect');
+  select.innerHTML = '<option value="all">全部章节</option>';
+  chapters.forEach(name => {
+    const opt = document.createElement('option');
+    opt.value = name;
+    opt.textContent = `${name} (${counts[name]})`;
+    if (name === state.chapter) opt.selected = true;
+    select.appendChild(opt);
+  });
+}
+
+function renderStats() {
+  const stats = { new: 0, learning: 0, review: 0, mastered: 0 };
+  filteredQuestions.forEach(q => {
+    const r = records[q.id];
+    stats[r.status]++;
+  });
+
+  document.getElementById('statNew').textContent = stats.new;
+  document.getElementById('statLearning').textContent = stats.learning;
+  document.getElementById('statReview').textContent = stats.review;
+  document.getElementById('statMastered').textContent = stats.mastered;
+
+  // Today stats
+  document.getElementById('todayReviewed').textContent = state.todayStats.reviewed;
+  document.getElementById('todayNew').textContent = state.todayStats.newLearned;
+  const dueCount = filteredQuestions.filter(q => {
+    const r = records[q.id];
+    return r.nextReview && r.nextReview <= Date.now();
+  }).length;
+  document.getElementById('todayDue').textContent = dueCount;
+
+  const acc = state.todayStats.reviewed > 0
+    ? Math.round((state.todayStats.correct / state.todayStats.reviewed) * 100)
+    : '--';
+  document.getElementById('todayAccuracy').textContent = acc;
+}
+
+function getImportanceClass(imp) {
+  if (imp === '必须背') return 'imp-red';
+  if (imp === '重点背') return 'imp-purple';
+  return 'imp-yellow';
+}
+
+function getImportanceLabel(imp) {
+  if (imp === '必须背') return '必须背';
+  if (imp === '重点背') return '重点背';
+  return '尽量背';
+}
+
+function getStatusClass(status) {
+  if (status === 'new') return 'new';
+  if (status === 'learning') return 'learning';
+  if (status === 'review') return 'review';
+  return 'mastered';
+}
+
+function getStatusLabel(status) {
+  const labels = { new: '新', learning: '学', review: '待', mastered: '熟' };
+  return labels[status] || status;
+}
+
+function renderQuestion() {
+  if (filteredQuestions.length === 0) {
+    document.getElementById('content').innerHTML = `
+      <div class="empty-state">
+        <div class="icon">📚</div>
+        <p>当前章节没有题目</p>
+        <p style="font-size:13px">请选择其他章节</p>
+      </div>`;
+    document.getElementById('statsBar').style.display = 'none';
+    return;
+  }
+
+  const q = filteredQuestions[state.currentIndex];
+  const rec = records[q.id];
+  answerOpen = false;
+
+  const isStudy = state.mode === 'study';
+
+  const html = `
+    <div class="question-card" id="questionCard">
+      <div class="question-meta">
+        <span class="imp-tag ${getImportanceClass(q.importance)}">${getImportanceLabel(q.importance)}</span>
+        <span class="q-id">#${q.id} · ${q.seq}题</span>
+        <span class="chapter-tag">${q.chapter}</span>
+        <span class="review-status ${getStatusClass(rec.status)}">${getStatusLabel(rec.status)}</span>
+      </div>
+      <div class="question-text">${escapeHtml(q.question)}</div>
+      ${isStudy ? `
+      <div class="answer-section">
+        <button class="answer-toggle" id="answerToggle" onclick="toggleAnswer()">
+          <span>显示答案</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="answer-content" id="answerContent">
+          ${state.showMemory && q.memory ? `
+          <div class="memory-box">
+            <strong>口诀：</strong>${escapeHtml(q.memory)}
+          </div>` : ''}
+          <div class="answer-box">${escapeHtml(q.answer)}</div>
+        </div>
+      </div>
+      ` : `
+      <div class="answer-section">
+        ${state.showMemory && q.memory ? `
+        <div class="memory-box">
+          <strong>口诀：</strong>${escapeHtml(q.memory)}
+        </div>` : ''}
+        <div class="answer-box">${escapeHtml(q.answer)}</div>
+      </div>
+      `}
+    </div>
+
+    <div class="rating-area">
+      ${isStudy ? `
+      <div class="rating-btns" id="ratingBtns">
+        <button class="rating-btn" data-score="0" onclick="rate(0)">
+          忘记
+          <span class="label">再来</span>
+        </button>
+        <button class="rating-btn" data-score="1" onclick="rate(1)">
+          模糊-
+          <span class="label">有点记</span>
+        </button>
+        <button class="rating-btn" data-score="2" onclick="rate(2)">
+          模糊+
+          <span class="label">快想起</span>
+        </button>
+        <button class="rating-btn" data-score="3" onclick="rate(3)">
+          记住
+          <span class="label">能回忆</span>
+        </button>
+        <button class="rating-btn" data-score="4" onclick="rate(4)">
+          记住+
+          <span class="label">很快</span>
+        </button>
+        <button class="rating-btn" data-score="5" onclick="rate(5)">
+          牢记
+          <span class="label">轻松</span>
+        </button>
+      </div>
+      ` : `
+      <div style="text-align:center;padding:12px;color:var(--text-light);font-size:13px;">
+        背题模式 · 不评分，纯浏览
+      </div>
+      `}
+
+      <div class="nav-btns">
+        <button class="nav-btn" onclick="prevQuestion()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          上一题
+        </button>
+        <button class="nav-btn primary" onclick="nextQuestion()">
+          下一题
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="key-hint" id="keyHint" style="display:${isStudy?'block':'none'}">
+        空格:显示答案 · 1-6:评分 · ←→:切换
+      </div>
+    </div>
+
+    <div class="progress-footer">
+      <span>${state.currentIndex + 1} / ${filteredQuestions.length}</span>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" style="width:${((state.currentIndex + 1) / filteredQuestions.length) * 100}%"></div>
+      </div>
+      <span>${Math.round(((state.currentIndex + 1) / filteredQuestions.length) * 100)}%</span>
+    </div>
+  `;
+
+  document.getElementById('content').innerHTML = html;
+
+  // Progress info in header
+  document.getElementById('progressInfo').textContent = `${state.currentIndex + 1}/${filteredQuestions.length}`;
+  document.getElementById('progressBar').style.width = `${((state.currentIndex + 1) / filteredQuestions.length) * 100}%`;
+
+  // Stats bar
+  document.getElementById('statsBar').style.display = 'flex';
+
+  // Mode classes
+  if (state.mode === 'quiz') {
+    document.getElementById('content').classList.add('answer-mode');
+  } else {
+    document.getElementById('content').classList.remove('answer-mode');
+  }
+
+  renderStats();
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/&/g,'&amp;')
+            .replace(/</g,'&lt;')
+            .replace(/>/g,'&gt;')
+            .replace(/"/g,'&quot;')
+            .replace(/\n/g,'<br>');
+}
+
+// ==================== ACTIONS ====================
+
+function toggleAnswer() {
+  answerOpen = !answerOpen;
+  const toggle = document.getElementById('answerToggle');
+  const content = document.getElementById('answerContent');
+  if (answerOpen) {
+    toggle.querySelector('span').textContent = '隐藏答案';
+    toggle.classList.add('open');
+    content.classList.add('open');
+  } else {
+    toggle.querySelector('span').textContent = '显示答案';
+    toggle.classList.remove('open');
+    content.classList.remove('open');
+  }
+}
+
+function rate(score) {
+  const q = filteredQuestions[state.currentIndex];
+  const rec = records[q.id];
+  const wasNew = rec.status === 'new';
+  updateRecord(rec, score);
+  saveState();
+
+  // Flash effect
+  const flash = document.createElement('div');
+  const colors = ['', '#fee2e2', '#ffedd5', '#fef9c3', '#dcfce7', '#dbeafe', '#ede9fe'];
+  flash.className = 'rating-flash';
+  flash.style.background = colors[score + 1] || '#fff';
+  document.body.appendChild(flash);
+  setTimeout(() => flash.remove(), 300);
+
+  // Update session/today stats
+  state.sessionStats.reviewed++;
+  state.todayStats.reviewed++;
+  if (score >= 3) {
+    state.sessionStats.correct++;
+    state.todayStats.correct++;
+  } else {
+    state.sessionStats.wrong++;
+    state.todayStats.wrong++;
+  }
+  if (wasNew) {
+    state.todayStats.newLearned++;
+  }
+
+  saveState();
+
+  // Auto next
+  setTimeout(() => {
+    if (state.currentIndex < filteredQuestions.length - 1) {
+      state.currentIndex++;
+    } else {
+      state.currentIndex = 0; // Loop
+    }
+    renderQuestion();
+  }, 150);
+}
+
+function nextQuestion() {
+  if (state.currentIndex < filteredQuestions.length - 1) {
+    state.currentIndex++;
+  } else {
+    state.currentIndex = 0;
+  }
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (state.currentIndex > 0) {
+    state.currentIndex--;
+  } else {
+    state.currentIndex = filteredQuestions.length - 1;
+  }
+  renderQuestion();
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  document.querySelectorAll('.mode-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  document.querySelectorAll('.mobile-mode-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  renderQuestion();
+  saveState();
+}
+
+function setChapter(chapter) {
+  state.chapter = chapter;
+  state.currentIndex = 0;
+  filteredQuestions = getFilteredQuestions();
+  renderChapterList();
+  renderQuestion();
+  saveState();
+}
+
+function onChapterChange(value) {
+  setChapter(value);
+}
+
+function setOrder(order) {
+  state.order = order;
+  document.querySelectorAll('[data-order]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.order === order);
+  });
+  filteredQuestions = getFilteredQuestions();
+  state.currentIndex = 0;
+  renderQuestion();
+  saveState();
+}
+
+function toggleMemory() {
+  state.showMemory = !state.showMemory;
+  const t1 = document.getElementById('toggleMemory');
+  const t2 = document.getElementById('toggleMemory2');
+  [t1, t2].forEach(t => {
+    if (t) t.classList.toggle('on', state.showMemory);
+  });
+  renderQuestion();
+  saveState();
+}
+
+function setNewLimit(val) {
+  state.newLimit = parseInt(val);
+  document.getElementById('newLimit').value = val;
+  document.getElementById('newLimit2').value = val;
+  document.getElementById('newLimitVal').textContent = val;
+  document.getElementById('newLimitVal2').textContent = val;
+  saveState();
+}
+
+function toggleSettings() {
+  const panel = document.getElementById('settingsPanel');
+  const overlay = document.getElementById('overlay');
+  panel.classList.toggle('open');
+  overlay.classList.toggle('show');
+}
+
+function resetRecords() {
+  if (confirm('确定要重置所有学习记录吗？此操作不可撤销。')) {
+    records = initRecords();
+    state.todayStats = { reviewed: 0, correct: 0, wrong: 0, newLearned: 0 };
+    saveState();
+    renderStats();
+    renderQuestion();
+    alert('已重置！');
+  }
+}
+
+// ==================== KEYBOARD SHORTCUTS ====================
+
+document.addEventListener('keydown', (e) => {
+  // Ignore when typing in input
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+
+  if (e.code === 'Space' && state.mode === 'study') {
+    e.preventDefault();
+    if (document.getElementById('answerToggle')) {
+      toggleAnswer();
+    }
+  }
+  if (e.code === 'Enter') {
+    e.preventDefault();
+    nextQuestion();
+  }
+  if (e.code === 'ArrowRight') {
+    e.preventDefault();
+    nextQuestion();
+  }
+  if (e.code === 'ArrowLeft') {
+    e.preventDefault();
+    prevQuestion();
+  }
+  if (state.mode === 'study') {
+    const keyMap = { 'Digit1': 0, 'Digit2': 1, 'Digit3': 2, 'Digit4': 3, 'Digit5': 4, 'Digit6': 5 };
+    if (keyMap[e.code] !== undefined) {
+      e.preventDefault();
+      rate(keyMap[e.code]);
+    }
+  }
+});
+
+// ==================== INIT ====================
+
+function init() {
+  loadState();
+
+  // Apply settings to UI
+  document.getElementById('toggleMemory').classList.toggle('on', state.showMemory);
+  document.getElementById('toggleMemory2').classList.toggle('on', state.showMemory);
+  document.querySelectorAll('[data-order]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.order === state.order);
+  });
+  document.getElementById('newLimit').value = state.newLimit;
+  document.getElementById('newLimit2').value = state.newLimit;
+  document.getElementById('newLimitVal').textContent = state.newLimit;
+  document.getElementById('newLimitVal2').textContent = state.newLimit;
+
+  // Mode
+  document.querySelectorAll('.mode-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === state.mode);
+  });
+  document.querySelectorAll('.mobile-mode-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === state.mode);
+  });
+
+  filteredQuestions = getFilteredQuestions();
+  renderChapterList();
+  renderQuestion();
+
+  // Chapter select via addEventListener (more reliable than HTML onchange)
+  document.getElementById('chapterSelect').addEventListener('change', function () {
+    setChapter(this.value);
+  });
+}
+
+init();
+</script>
+</body>
+</html>
